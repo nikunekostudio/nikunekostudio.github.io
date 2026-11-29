@@ -42,6 +42,8 @@
     .game-art.run img{width:100%;height:100%;object-fit:cover;aspect-ratio:215/139}
     .game-art.quiz{background:#130b2b}
     .game-art.quiz img{width:100%;height:100%;object-fit:cover;aspect-ratio:712/420}
+    .game-art.oniku-quiz-cover{display:grid;align-content:center;background:#f5f0e7}
+    .game-art.oniku-quiz-cover img{height:auto;aspect-ratio:1200/630;object-fit:contain}
     .sumomo-cover{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);align-items:center;gap:10px;padding:8%;width:100%;min-width:0;min-height:100%;aspect-ratio:712/420;overflow:hidden;background:#f7f0df;color:#29483f}
     .sumomo-cover::before{content:"";position:absolute;inset:18px;z-index:-1;border:1px solid #c1c9ad;background:radial-gradient(ellipse at 16% 60%,#dce3ca 0 25%,transparent 25.3%)}
     .sumomo-cover::after{content:"♥";position:absolute;right:8%;top:9%;color:#c88792;font-size:27px;transform:rotate(12deg)}
@@ -163,6 +165,17 @@
     </section>
     <p class="game-filter-empty" hidden><span data-empty-text>条件に合うゲームはまだありません。</span> <button type="button" data-filter-reset data-en="Show all games">すべて表示する</button></p>
     <div class="game-list" id="game-list">
+    <article class="game-entry" data-category="quiz" id="oniku-quiz">
+      <div class="game-card">
+        <a class="game-art oniku-quiz-cover" href="oniku-quiz/" aria-label="一般おにくクイズをプレイ"><img src="oniku-quiz/thumbnail.png" alt="" width="1200" height="630"></a>
+        <div class="game-info">
+          <p class="status">NEW · 20 RANDOM QUESTIONS</p>
+          <h3>一般おにくクイズ</h3>
+          <p>メニューで見るあの名前、どこまで知ってる？ 部位・焼き鳥・世界の肉料理など200問から20問出題。司会のおにくと、100点満点を目指そう。</p>
+          <a class="button" href="oniku-quiz/" aria-label="一般おにくクイズをプレイ">ゲームで遊ぶ ↗</a>
+        </div>
+      </div>
+    </article>
     <article class="game-entry" id="nikuneko-company" data-category="simulation"><div class="game-card">
       <a class="game-art company-cover" href="nikuneko-company/" aria-label="株式会社にくねこ"><span class="company-cover-title">株式会社<br>にくねこ</span><span class="company-cast"><img src="nikuneko-company/assets/oniku.png" alt="" loading="lazy"><img src="nikuneko-company/assets/neko.png" alt="" loading="lazy"></span></a>
       <div class="game-info"><p class="status">NEW · SIMULATION</p><h3>株式会社にくねこ</h3><p>写真で社員候補と出会い、採用して会社を大きくしよう。社員を集めて、オフィスやおうちの模様替えも楽しめます。</p><a class="button" href="nikuneko-company/">ゲームで遊ぶ ↗</a></div>
@@ -289,17 +302,6 @@
           <h3>AI or NOT?</h3>
           <p>画像を見て、AIで作られたものか見破る10問クイズ。</p>
           <a class="button" href="ai-or-not/" aria-label="AI or NOT?をプレイ">ゲームで遊ぶ ↗</a>
-        </div>
-      </div>
-    </article>
-    <article class="game-entry" data-category="quiz" id="oniku-quiz">
-      <div class="game-card">
-        <div class="game-art quiz"><img src="oniku-quiz/thumbnail.png" alt="一般おにくクイズ。司会はおにく、全200問から20問出題" width="1200" height="630" loading="lazy"></div>
-        <div class="game-info">
-          <p class="status">NEW · 20 RANDOM QUESTIONS</p>
-          <h3>一般おにくクイズ</h3>
-          <p>メニューで見るあの名前、どこまで知ってる？ 部位・焼き鳥・世界の肉料理など200問から20問出題。司会のおにくと、100点満点を目指そう。</p>
-          <a class="button" href="oniku-quiz/" aria-label="一般おにくクイズをプレイ">ゲームで遊ぶ ↗</a>
         </div>
       </div>
     </article>

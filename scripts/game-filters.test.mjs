@@ -31,6 +31,7 @@ function setup(search = '') {
 }
 test('static cards have unique links, supported categories and the published game order', () => {
   const published = new Map([
+    ['oniku-quiz/', 'quiz'],
     ['nikuneko-company/', 'simulation'], ['oniku-adventure-2/', 'action'], ['nikuneko-puzzle/', 'puzzle'],
     ['oniku-mahjong/', 'table'], ['shooting-star-oniku-2/', 'action'], ['sumomo-love/', 'diagnosis'],
     ['kabukura225/', 'diagnosis'], ['orega-utta/', 'simulation'], ['tobe-oniku/', 'action'],
