@@ -46,7 +46,7 @@ export function shareText(correct) {
 export function shareUrl(correct) { return `https://twitter.com/intent/tweet?${new URLSearchParams({text: shareText(correct)})}`; }
 export function reaction(correct, previous, random = Math.random) {
   const lines = correct
-    ? ['正解。焼肉屋で使える知識が増えたね', '正解。メニューを見るのが少し楽しくなるね', 'そのとおり。今のはいい一口でした', '正解です。司会、ちょっと感心しています']
+    ? ['焼肉屋で使える知識が増えたね', 'メニューを見るのが少し楽しくなるね', '今のはいい一口でした', '司会、ちょっと感心しています']
     : ['おしい。これは名前だけだと難しい', 'なるほど。正しい答えも、ここで覚えていこう', 'これは紛らわしいね。次の注文で思い出そう', '大丈夫。おいしい知識を一つ持ち帰ろう'];
   const available = lines.filter(line => line !== previous);
   return available[Math.floor(random() * available.length)];
