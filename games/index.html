@@ -87,7 +87,9 @@
       main{padding:28px 20px 70px}
       .section-heading{display:block}
       .section-heading p{margin-top:8px}
-      .game-card{grid-template-columns:1fr}
+      .game-card{grid-template-columns:minmax(0,1fr)}
+      .game-art.shooter-cover>div{max-width:100%}
+      .game-art.shooter-cover img{min-width:0}
       .game-info{padding:27px}
       .monthly{grid-template-columns:1fr;padding:20px}.monthly ol{grid-template-columns:1fr}.monthly li span{display:inline;float:right;margin:0}
       .monthly-board-title{display:block}.monthly-board-title p{margin-top:4px;text-align:left}
@@ -178,7 +180,7 @@
 
     <article class="game-entry" id="oniku-mahjong" data-category="table"><div class="game-card">
       <a class="game-art mahjong-cover" href="oniku-mahjong/">
-        <img class="mahjong-title-image" src="oniku-mahjong/assets/title-cover.webp" alt="おにく麻雀。左からしいたけ、すもも、かにが並ぶタイトルイラスト" width="1672" height="941" fetchpriority="high" decoding="async">
+        <img class="mahjong-title-image" src="oniku-mahjong/assets/title-cover-preview.webp" alt="おにく麻雀。左からしいたけ、すもも、かにが並ぶタイトルイラスト" width="1080" height="608" loading="lazy" decoding="async">
         <span class="mahjong-cast-badges">
           <span class="mahjong-cast-badge"><img src="oniku-mahjong/assets/cast/shiitake-mark.png" alt="" width="38" height="38"><span>しいたけ</span></span>
           <span class="mahjong-cast-badge"><img src="oniku-mahjong/assets/cast/sumomo-mark.png" alt="" width="38" height="38"><span>すもも</span></span>

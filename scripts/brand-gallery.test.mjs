@@ -32,14 +32,14 @@ test('seven new gallery cards have real dimensions, descriptive alt text and ori
  assert.equal(added.length,7);
  const used=new Set();
  for(const card of added){
-  const file=card.match(/<img[^>]*src="([^"]+)"/)[1];assert.ok(!used.has(file));used.add(file);
+  const file=card.match(/href="([^"]+)"/)[1];assert.ok(!used.has(file));used.add(file);
   const png=fs.readFileSync(new URL('../gallery/'+file,import.meta.url));
   assert.equal(png.toString('hex',0,8),'89504e470d0a1a0a');
-  assert.equal(Number(card.match(/width="(\d+)"/)[1]),png.readUInt32BE(16));
-  assert.equal(Number(card.match(/height="(\d+)"/)[1]),png.readUInt32BE(20));
+  const width=Number(card.match(/width="(\d+)"/)[1]),height=Number(card.match(/height="(\d+)"/)[1]);
+  assert.ok(Math.abs(width / height - png.readUInt32BE(16) / png.readUInt32BE(20)) < 0.005);
   assert.ok(card.includes('href="'+file+'"'));assert.ok(card.match(/alt="[^"]{5,}"/));
  }
- assert.ok(added[0].includes('fetchpriority="high"'));
- assert.ok(added.slice(1).every(c=>c.includes('loading="lazy"')));
+ assert.ok(cards[0].includes('fetchpriority="high"'));
+ assert.ok(cards.slice(1).every(c=>c.includes('loading="lazy"')));
  for(const old of ['animated-cat-walk.gif','animated-cat-trio.gif','animated-cream-soda-cat.gif','animated-cat-light.gif'])assert.ok(html.includes(old));
 });

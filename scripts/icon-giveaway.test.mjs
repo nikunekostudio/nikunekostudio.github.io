@@ -8,10 +8,21 @@ const read=file=>fs.readFileSync(new URL('../'+file,import.meta.url),'utf8');
 const html=read(route.slice(1)+'index.html');
 const text=html.replace(/<[^>]+>/g,'').replace(/\s+/g,' ');
 test('campaign keeps the supplied introduction, prizes, entry steps and deadline',()=>{
- for(const value of ['🎁 アイコンプレゼント企画 🎁','株クラのあの人のアイコンも描いたおにくさんのアイコンがもらえる……？👀','フォロー＆リポストプレゼントキャンペーン！','🎨 イラスト：1名様','👾 ドット絵 36×36：1名様','🎮 ドット絵 24×24：3名様','✏️ 落書き風：5名様','@nikunekokikaku をフォロー','この投稿を引用リポスト','欲しいアイコンタイプをコメント','当選者にはDMでご連絡📩','ぜひお気軽にご参加ください！'])assert.ok(text.includes(value),value);
+ for(const value of ['🎁 アイコンプレゼント企画 🎁','株クラのあの人のアイコンも描いたおにくさんのアイコンがもらえる……？👀','フォロー＆リポストプレゼントキャンペーン！','🎨 イラスト：1名様','👾 ドット絵 36×36：1名様','🎮 ドット絵 24×24：3名様','✏️ 落書き風：5名様','@nikunekokikaku をフォロー','この投稿を引用リポスト','欲しいアイコンタイプをコメント'])assert.ok(text.includes(value),value);
  assert.ok(html.includes('datetime="2026-11-15T23:59:00+09:00"'));
  assert.ok(text.includes('2026年11月15日 23:59'));assert.ok(text.includes('日本時間'));
  assert.match(html,/<a class="x-link" href="https:\/\/x.com\/nikunekokikaku"/);
+});
+test('readers see that entries closed on the blog index, article and social previews',()=>{
+ const index=read('blog/index.html');
+ const card=index.match(/<article class="post">(?:(?!<\/article>)[\s\S])*?href="icon-giveaway-202611\/"[\s\S]*?<\/article>/)[0];
+ assert.match(card,/応募受付終了/);
+ assert.match(html,/<header>[^]*?応募受付は終了しました。[^]*?<\/header>/);
+ assert.match(html,/property="og:title" content="[^"]*応募受付終了/);
+ assert.match(html,/name="twitter:description" content="[^"]*締め切りました/);
+ const data=JSON.parse(html.match(/id="seo-language-data">(.*?)<\/script>/)[1]);
+ assert.match(data.enTitle,/Entries Closed/);
+ assert.doesNotMatch(text,/ぜひお気軽にご参加ください/);
 });
 test('all nine supplied participation rules are preserved',()=>{
  const terms=html.match(/<section class="terms"[\s\S]*?<\/section>/)[0];

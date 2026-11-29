@@ -22,7 +22,9 @@
  const pattern=new RegExp(entries.map(([s])=>escapeRE(s)).join('|'),'g');
  function text(value){if(language!=='en')return value;let s=String(value).replace(/^([東南西北白發中])(?= · |$)/,m=>({'東':'East','南':'South','西':'West','北':'North','白':'White Dragon','發':'Green Dragon','中':'Red Dragon'})[m]).replace(/東(\d+)局/g,'East $1').replace(/(\d+)(萬|筒|索)/g,(_,n,suit)=>n+' '+({'萬':'Characters','筒':'Dots','索':'Bamboo'}[suit])).replace(/赤(?=\d)/g,'Red ');s=s.replace(pattern,m=>dictionary[m]);if(/^[東南西北白發中]$/.test(s))s=({'東':'East','南':'South','西':'West','北':'North','白':'White Dragon','發':'Green Dragon','中':'Red Dragon'})[s];return s}
  function html(value){if(language!=='en')return value;return String(value).split(/(<[^>]*>)/g).map(s=>s.startsWith('<')?s.replace(/(aria-label|title|alt)="([^"]*)"/g,(_,attr,v)=>`${attr}="${text(v)}"`):text(s)).join('')}
- function set(value){language=value==='ja'?'ja':'en';try{localStorage.setItem('oniku-language-v1',language)}catch{}document.documentElement.lang=language;document.title=language==='en'?'Oniku Mahjong':'おにく麻雀'}
+ const metadata = document.getElementById('seo-language-data');
+ const titles = metadata ? JSON.parse(metadata.textContent) : {title:'おにく麻雀', enTitle:'Oniku Mahjong'};
+ function set(value){language=value==='ja'?'ja':'en';try{localStorage.setItem('oniku-language-v1',language)}catch{}document.documentElement.lang=language;document.title=language==='en'?titles.enTitle:titles.title}
  root.OnikuLocale={get language(){return language},set,text,html};set(language);
  root.setView=value=>{document.querySelector('#app').innerHTML=html(value)};
 })(globalThis);

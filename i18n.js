@@ -6,6 +6,11 @@
   // partially translated; do not advertise them as complete hreflang alternates.
 
   const dictionary={
+    'すももちゃん日記':'Sumomo’s Diary',
+    '開発ブログ':'Development Blog',
+    '応募受付は終了しました。ご参加ありがとうございました。':'Entries are closed. Thank you for taking part!',
+    'アイコンプレゼント企画（応募受付終了）':'Icon Giveaway (Entries Closed)',
+    'おにくさんのイラストやドット絵アイコンが当たる企画は、11月15日に応募受付を終了しました。':'Entries for Oniku’s illustrated and pixel-art icon giveaway closed on November 15.',
 "にくねこアニメ":"Nikuneko Animation",
 "にくねこアニメ | にくねこスタジオ":"Nikuneko Animation | Nikuneko Studio",
 "おにくとねこ、しいたけたちの、ちょっとおかしな毎日。":"A slightly unusual everyday life with Oniku, the cat and Shiitake.",
@@ -93,7 +98,30 @@
     translate();
     new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes){if(node.nodeType===1)translate(node);else if(node.nodeType===3&&node.parentElement)translate(node.parentElement);}}).observe(document.body,{childList:true,subtree:true});
   }
-  document.querySelectorAll('a[href]').forEach(a=>{try{const url=new URL(a.href,location.href);if(url.origin===location.origin){url.searchParams.set('lang',lang);a.href=url.href;}}catch{}});
-  const switcher=document.createElement('a');switcher.className='language-switch';switcher.href=`${location.pathname}?lang=${lang==='en'?'ja':'en'}${location.hash}`;switcher.textContent=lang==='en'?'日本語':'English';switcher.setAttribute('aria-label',lang==='en'?'日本語版を表示':'View in English');document.body.append(switcher);
+  if (lang === 'en') {
+    for (const link of document.querySelectorAll('a[href]:not([download])')) {
+      const href = link.getAttribute('href').trim();
+      if (!href || href.startsWith('#') || link.origin !== location.origin) continue;
+      if (!/\/$|\.html?$/i.test(link.pathname)) continue;
+      const destination = new URL(link.href);
+      if (destination.searchParams.has('lang')) continue;
+      destination.searchParams.set('lang', 'en');
+      link.href = destination.href;
+    }
+  }
+  const switcher = document.createElement('a');
+  switcher.className = 'language-switch';
+  switcher.textContent = lang === 'en' ? '日本語' : 'English';
+  switcher.lang = lang === 'en' ? 'ja' : 'en';
+  switcher.setAttribute('aria-label', lang === 'en' ? '日本語版を表示' : 'View in English');
+  function updateSwitchLink() {
+    const destination = new URL(location.href);
+    if (lang === 'ja') destination.searchParams.set('lang', 'en');
+    else destination.searchParams.delete('lang');
+    switcher.href = destination.href;
+  }
+  updateSwitchLink();
+  window.addEventListener('hashchange', updateSwitchLink);
+  document.body.append(switcher);
   const style=document.createElement('style');style.textContent='.language-switch{position:fixed;z-index:9999;right:14px;bottom:14px;padding:9px 13px;border:1px solid currentColor;border-radius:999px;background:#17152def;color:#fff!important;font:700 12px/1 Arial,sans-serif;text-decoration:none;box-shadow:0 3px 12px #0005}.language-switch:focus-visible{outline:3px solid #ffe55c;outline-offset:3px}';document.head.append(style);
 })();

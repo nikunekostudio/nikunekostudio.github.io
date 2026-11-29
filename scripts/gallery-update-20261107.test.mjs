@@ -15,16 +15,17 @@ const expected=[
  ['hiroshima-senjigara',2048,2048,'5e5113eefa70ac8a0127c1530f4872835bffd003d14610808217e07f50738885'],
  ['kawagoe-sweets',2048,2048,'e5c888a292e2e82fd77f818c7de5c0f2320a5bd200a95e168a293bcec6bcb672'],
 ];
-test('seven new original artworks lead the gallery with accurate dimensions and enlargement links',()=>{
- assert.equal(added.length,7);assert.deepEqual(cards.slice(0,7),added);
- const hashes=new Set(cards.filter(card=>!added.includes(card)).map(card=>sha(fs.readFileSync(new URL('../gallery/'+card.match(/<img[^>]+src="([^"]+)"/)[1],import.meta.url)))));
- expected.forEach(([name,width,height,hash],i)=>{
-  const src=`images/gallery-20261107/${name}.png`,card=added[i],bytes=fs.readFileSync(new URL('../gallery/'+src,import.meta.url));
+test('seven November 7 originals remain available in the categorized gallery',()=>{
+ assert.equal(added.length,7);
+ const hashes=new Set(cards.filter(card=>!added.includes(card)).map(card=>sha(fs.readFileSync(new URL('../gallery/'+card.match(/href="([^"]+)"/)[1],import.meta.url)))));
+ expected.forEach(([name,width,height,hash])=>{
+  const src=`images/gallery-20261107/${name}.png`,card=added.find(item=>item.includes(`href="${src}"`)),bytes=fs.readFileSync(new URL('../gallery/'+src,import.meta.url));
   assert.equal(sha(bytes),hash);assert.ok(!hashes.has(hash));hashes.add(hash);
   assert.equal(bytes.readUInt32BE(16),width);assert.equal(bytes.readUInt32BE(20),height);
-  assert.ok(card.includes(`width="${width}" height="${height}"`));assert.ok(card.includes(`href="${src}"`));assert.match(card,/alt="[^"]{15,}"/);
+  assert.ok(card,src);
+  const [,w,h]=card.match(/width="(\d+)" height="(\d+)"/);
+  assert.ok(Math.abs(Number(w)/Number(h)-width/height)<0.005);assert.match(card,/alt="[^"]{15,}"/);
  });
- assert.ok(added[0].includes('fetchpriority="high"'));assert.ok(added.slice(1).every(card=>card.includes('loading="lazy"')));
 });
 test('previously removed girl is not republished; existing animations remain',()=>{
  assert.ok(!html.includes('images/artwork-163.png'));assert.ok(!html.includes('<figcaption>女の子</figcaption>'));

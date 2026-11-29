@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
-import {pages, games, origin} from './seo-catalog.mjs';
+import {pages, games, origin, hostedGame, separatelyServed} from './seo-catalog.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const json = value => JSON.stringify(value).replaceAll('<','\\u003c');
@@ -12,12 +12,14 @@ const attr = (tag,key) => tag.match(new RegExp(`\\b${key}=["']([^"']*)["']`,'i')
 const decode = s => s.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&lt;','<').replaceAll('&gt;','>');
 function oldMeta(html, name) {return [...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]).find(t=>attr(t,'name')===name||attr(t,'property')===name);}
 function metadata(p, html) {
-  return {...p,title:p.title||decode(html.match(/<title>([\s\S]*?)<\/title>/i)[1]),description:p.description||decode(attr(oldMeta(html,'description')||'','content')||p.enDescription),image:p.image||(attr(oldMeta(html,'og:image')||'','content')||'/assets/logo.png').replace('https://nikunekostudio.github.io','').replace(origin,''),url:origin+p.path};
+  const existingImage=attr(oldMeta(html,'og:image')||'','content');
+  const image=new URL(p.image||existingImage||'/assets/logo.png',origin).href.replace('https://nikunekostudio.github.io/',origin+'/');
+  return {...p,title:p.title||decode(html.match(/<title>([\s\S]*?)<\/title>/i)[1]),description:p.description||decode(attr(oldMeta(html,'description')||'','content')||p.enDescription),image,url:origin+p.path};
 }
 function graph(m) {
   const org={'@type':'Organization','@id':origin+'/#organization',name:'にくねこスタジオ',alternateName:['Nikuneko Studio','にくねこ企画'],url:origin+'/',logo:origin+'/assets/logo.png',sameAs:['https://x.com/nikunekokikaku','https://suzuri.jp/nikuneko','https://www.youtube.com/@user-nikunekokikaku']};
   const nodes=m.path==='/'?[org,{'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'Nikuneko Studio',alternateName:['にくねこスタジオ','にくねこ企画'],publisher:{'@id':org['@id']}}]:[];
-  if(m.game&&!m.collection) nodes.push({'@type':'VideoGame','@id':m.url+'#game',name:m.name,alternateName:m.en,url:m.url,description:m.description,image:origin+m.image,genre:m.genre,gamePlatform:'Web browser',applicationCategory:'Game',isAccessibleForFree:true,playMode:'https://schema.org/SinglePlayer',publisher:{'@type':'Organization','@id':org['@id'],name:org.name,alternateName:org.alternateName,url:org.url}});
+  if(m.game&&!m.collection) nodes.push({'@type':'VideoGame','@id':m.url+'#game',name:m.name,alternateName:m.en,url:m.url,description:m.description,image:m.image,genre:m.genre,gamePlatform:'Web browser',applicationCategory:'Game',isAccessibleForFree:true,playMode:'https://schema.org/SinglePlayer',publisher:{'@type':'Organization','@id':org['@id'],name:org.name,alternateName:org.alternateName,url:org.url}});
   if(m.path!=='/') {
     const crumbs=[{name:'Nikuneko Studio',item:origin+'/'}];
     if(m.path.startsWith('/games/')&&m.path!=='/games/') crumbs.push({name:'ゲーム一覧 / Games',item:origin+'/games/'});
@@ -29,7 +31,7 @@ function graph(m) {
   return {'@context':'https://schema.org','@graph':nodes};
 }
 function gameInfo(m, html) {
-  const heading=/<h1\b/i.test(html)?'h2':'h1';
+  const heading=/<h1\b/i.test(html)||m.slug==='oniku-mahjong'?'h2':'h1';
   const related=m.related.map(slug=>games.find(g=>g.slug===slug));
   const subheading=heading==='h1'?'h2':'h3';
   return `<!-- game-info:start -->
@@ -46,6 +48,10 @@ function gameInfo(m, html) {
 }
 function render(p, input) {
   const m=metadata(p,input);
+  const metaContent=name=>decode(attr(oldMeta(input,name)||'','content')||'');
+  const sameImage=metaContent('og:image')===m.image;
+  const imageAlt=(sameImage&&metaContent('og:image:alt'))||m.name||m.title;
+  const imageSize=['width','height'].filter(key=>sameImage&&/^\d+$/.test(metaContent('og:image:'+key))).map(key=>`\n  <meta property="og:image:${key}" content="${metaContent('og:image:'+key)}">`).join('');
   let html=input.replace(/<html(?:\s[^>]*)?>/i,'<html lang="ja">');
   html=html.replace(/<!-- game-info:start -->[\s\S]*?<!-- game-info:end -->\n?/g,'');
   html=html.replace(/<script\b[^>]*type=["']application\/(?:ld\+json|json)["'][^>]*>[\s\S]*?<\/script>/gi,t=>t.includes('application/ld+json')||t.includes('seo-language-data')?'':t);
@@ -63,22 +69,22 @@ function render(p, input) {
   <meta property="og:title" content="${esc(m.title)}">
   <meta property="og:description" content="${esc(m.description)}">
   <meta property="og:url" content="${m.url}">
-  <meta property="og:image" content="${origin+m.image}">
-  <meta property="og:image:alt" content="${esc(m.name||m.title)}">
+  <meta property="og:image" content="${esc(m.image)}">${imageSize}
+  <meta property="og:image:alt" content="${esc(imageAlt)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@nikunekokikaku">
   <meta name="twitter:title" content="${esc(m.title)}">
   <meta name="twitter:description" content="${esc(m.description)}">
-  <meta name="twitter:image" content="${origin+m.image}">
-  <meta name="twitter:image:alt" content="${esc(m.name||m.title)}">
+  <meta name="twitter:image" content="${esc(m.image)}">
+  <meta name="twitter:image:alt" content="${esc(imageAlt)}">
   <script type="application/ld+json">${json(graph(m))}</script>
   <script type="application/json" id="seo-language-data">${json({title:m.title,description:m.description,enTitle:m.enTitle,enDescription:m.enDescription,url:m.url})}</script>
   ${m.game?'<link rel="stylesheet" href="/seo.css">':''}
-  <script src="/seo.js" defer></script>
+  ${m.ownLanguage?'':'<script src="/seo.js" defer></script>'}
 `;
   html=html.replace('</head>',head+'</head>');
   if(m.game) {
-    const anchor=html.includes('<footer')?'<footer':'</body>';
+    const anchor=m.slug==='nikuneko-company'?'</main>':html.includes('<footer')?'<footer':'</body>';
     html=html.replace(anchor,gameInfo(m,html)+anchor);
   }
   return html.replace(/[ \t]+$/gm,'').replace(/\n{3,}/g,'\n\n');
@@ -95,7 +101,7 @@ if(command==='--patch') {
   for(const p of pages) if(!wanted||wanted===fileFor(p.path)) changes+=patch(fileFor(p.path),render(p,read(fileFor(p.path))));
   process.stdout.write(changes?'*** Begin Patch\n'+changes+'*** End Patch\n':'');
 } else if(command==='--sitemap-patch') {
-  const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+pages.map(p=>`  <url><loc>${origin+p.path}</loc></url>`).join('\n')+'\n</urlset>\n';
+  const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...pages.map(p=>p.path),hostedGame].map(route=>`  <url><loc>${origin+route}</loc></url>`).join('\n')+'\n</urlset>\n';
   process.stdout.write('*** Begin Patch\n'+patch('sitemap.xml',sitemap)+patch('robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`)+'*** End Patch\n');
 } else if(command==='--check') {
   const titles=new Set();
@@ -115,7 +121,9 @@ if(command==='--patch') {
     for(const tag of html.matchAll(/<script[^>]*type="application\/(ld\+json|json)"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(tag[2]);
     const img=attr(oldMeta(html,'og:image'),'content');
     assert.ok(/\.(png|jpe?g|webp)$/.test(img),p.path+' raster OGP');
-    assert.ok(fs.existsSync(path.join(root,new URL(img).pathname)),p.path+' image exists');
+    const imageUrl=new URL(img);
+    assert.equal(imageUrl.protocol,'https:',p.path+' HTTPS social image');
+    if(imageUrl.origin===origin)assert.ok(fs.existsSync(path.join(root,decodeURIComponent(imageUrl.pathname))),p.path+' image exists');
     assert.ok(html.includes('twitter:image:alt'),p.path+' Twitter alt');
     if(p.game) {
       assert.ok(html.includes(p.enDescription),p.path+' static English');
@@ -127,7 +135,7 @@ if(command==='--patch') {
       const raw=decode(match[1]);
       if(/^(?:#|mailto:|tel:|data:)/.test(raw)) continue;
       const u=new URL(raw,origin+p.path);
-      if(u.origin!==origin) continue;
+      if(u.origin!==origin||separatelyServed.has(u.pathname)) continue;
       let filename=decodeURIComponent(u.pathname).replace(/^\//,'');
       if(u.pathname.endsWith('/'))filename+='index.html';
       assert.ok(fs.existsSync(path.join(root,filename)),`${p.path} broken link ${raw}`);
@@ -135,8 +143,8 @@ if(command==='--patch') {
     }
   }
   const sitemap=read('sitemap.xml');
-  assert.equal([...sitemap.matchAll(/<loc>/g)].length,pages.length);
-  for(const p of pages)assert.ok(sitemap.includes(origin+p.path),'sitemap '+p.path);
+  const routes=[...pages.map(p=>origin+p.path),origin+hostedGame].sort();
+  assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]).sort(),routes,'sitemap URLs');
   assert.ok(!sitemap.includes('playtest'));
   assert.ok(read('404.html').includes('noindex'));
   console.log(`PASS: ${pages.length} pages; unique metadata, JSON-LD, raster OGP, bilingual game HTML, ${localLinks} local links/resources, sitemap and 404.`);
