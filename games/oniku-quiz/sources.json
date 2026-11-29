@@ -1,0 +1,15 @@
+{
+  "note": "問題・解説は独自に作成。部位名や一般的な用法の確認に用いた参考資料。地域・店・製品による違いは問題文に条件を記載。安全温度・生食可否の判定は出題しない。",
+  "references": [
+    {"publisher":"農林水産省","title":"牛、豚、鶏の部位を徹底解説！お肉丸わかり図鑑","url":"https://www.maff.go.jp/j/pr/aff/2009/spe1_02.html"},
+    {"publisher":"東京都中央卸売市場","title":"牛・豚の基礎知識 畜産副産物","url":"https://www.shijou.metro.tokyo.lg.jp/about/syokuniku/kisotisiki/kisotisiki-01-05"},
+    {"publisher":"日本食肉消費総合センター","title":"部位別調理法","url":"https://www2.jmi.or.jp/recipe/apart/cooking_apart1.html"},
+    {"publisher":"農林水産省","title":"日本各地の郷土鶏料理","url":"https://www.maff.go.jp/j/pr/aff/1612/spe2_02.html"},
+    {"publisher":"農林水産省","title":"鶏ちゃん","url":"https://www.maff.go.jp/j/keikaku/syokubunka/culture/wagohan/articles/2211/spe11_03.html"},
+    {"publisher":"ニッポンハム","title":"ハム・ソーセージ・ベーコンの違い","url":"https://faq-nipponham.dga.jp/faq_detail.html?id=96"},
+    {"publisher":"ニッポンハム","title":"ソーセージの皮","url":"https://faq-nipponham.dga.jp/faq_detail.html?id=119"},
+    {"publisher":"Meat & Livestock Australia","title":"Lamb cuts chart","url":"https://www.australianlamb.com.au/know-your-meat/lamb-cuts-chart/"},
+    {"publisher":"スペイン政府観光局","title":"Cochinillo asado","url":"https://www.spain.info/es/receta/cochinillo-asado/"},
+    {"publisher":"Carcassonne Tourism","title":"Cassoulet de Carcassonne","url":"https://www.tourisme-carcassonne.fr/toutes-les-experiences/cassoulet-de-carcassonne/"}
+  ]
+}
