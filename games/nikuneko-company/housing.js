@@ -42,6 +42,7 @@ if(!Number.isInteger(state.nextHomeId))state.nextHomeId=1;
 if(!Array.isArray(state.ownedFurniture)){
  state.ownedFurniture=[...new Set(state.homes.flatMap(h=>Array.isArray(h.furniture)?h.furniture:[]).filter(i=>Number.isInteger(i)&&i>0&&i<FURNITURE.length))];save();
 }
+// 家具の並びに対応した価格。高級家具と料理はそれぞれ指定の価格帯にする。
 const FURNITURE_BASE_PRICES=[0,120,140,100,80,160,180,90,70,110,150,170,150,180,140,120,12000,18000,22000,28000,35000,42000,50000,2000,2500,3000,4000,5000];
 function furniturePrice(index){
  const tier=FURNITURE[index]?.tier,isSpecial=tier==='luxury'||tier==='food';
@@ -56,7 +57,7 @@ function showFurniturePicker(current,onConfirm,onCancel){
  showModal(`<h3>家具をえらぶ</h3><p>購入した家具は何度でも配置できます。<br>所持金：<b>● ${money(state.money)} G</b></p><div class="furniture-picker">${FURNITURE.map((item,i)=>`<button class="furniture-option ${i===choice?'selected':''}" data-furniture-choice="${i}" aria-pressed="${i===choice}">${furnitureArt(item)}<small>${item.name}</small><small class="furniture-price">${i===0?'無料':furnitureOwned(i)?'購入済み':'● '+money(furniturePrice(i))+' G'}</small></button>`).join('')}</div><button id="confirm-furniture" class="primary-button">決定</button><button id="cancel-furniture" class="cancel-fire">キャンセル</button>`);
  function updateChoice(){const confirm=$('#confirm-furniture');confirm.textContent=furnitureOwned(choice)?'決定':`購入して配置　● ${money(furniturePrice(choice))} G`;document.querySelectorAll('[data-furniture-choice]').forEach(b=>{const selected=Number(b.dataset.furnitureChoice)===choice;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected))})}
  document.querySelectorAll('[data-furniture-choice]').forEach(option=>option.addEventListener('click',()=>{choice=Number(option.dataset.furnitureChoice);updateChoice()}));updateChoice();
- $('#confirm-furniture').onclick=()=>{if(!furnitureOwned(choice)){const price=furniturePrice(choice);if(state.money<price){toast('お金が足りません');return}state.money-=price;state.ownedFurniture.push(choice)}onConfirm(choice);save();render();closeModal()};
+ $('#confirm-furniture').onclick=()=>{if(!furnitureOwned(choice)){const price=furniturePrice(choice);if(!Number.isFinite(price)||price<0){toast('この家具は現在購入できません');return}if(state.money<price){toast('お金が足りません');return}state.money-=price;state.ownedFurniture.push(choice)}onConfirm(choice);save();render();closeModal()};
  $('#cancel-furniture').onclick=()=>{closeModal();if(onCancel)onCancel()};
 }
 
