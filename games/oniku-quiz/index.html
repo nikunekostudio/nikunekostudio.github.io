@@ -7,7 +7,7 @@
   <title>一般おにくクイズ｜200問から出題する無料お肉の4択クイズ</title>
 
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 
   <meta name="description" content="お肉の部位、焼き鳥、加工肉、世界の肉料理。200問から毎回20問を出題する無料4択クイズ。司会はおにく。豆知識を読んで、100点満点の結果をXでシェアしよう。">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -32,7 +32,7 @@
 
 </head>
 <body>
-  <header><a href="../../" aria-label="にくねこスタジオ ホーム">NIKUNEKO STUDIO</a><a href="../">ゲーム一覧へ ↗</a></header>
+  <header><a href="../../" aria-label="にくねこスタジオ ホーム">NIKUNEKO STUDIO</a><div class="header-actions"><button id="sound-toggle" type="button" aria-label="効果音" aria-pressed="true">音：オン</button><a href="../">ゲーム一覧へ ↗</a></div></header>
   <main id="app">
     <section class="title-screen" aria-labelledby="title">
       <p class="eyebrow">食べるお肉の、一般教養。</p>
@@ -42,7 +42,7 @@
       <div class="opening"><img class="oniku hero" src="../../assets/oniku.png" alt="司会のおにく" width="180" height="180"><p>一般おにくクイズを<br>はじめます</p></div>
       <div class="rules"><span>20問・4択</span><span>100点満点</span><span>時間制限なし</span></div>
       <button id="start" class="primary" type="button">開会。クイズをはじめる <span>→</span></button>
-      <p class="fine">1問5点。答えたあとは、豆知識をゆっくりどうぞ。<br>無料・登録不要・音は出ません。</p>
+      <p class="fine">1問5点。答えたあとは、豆知識をゆっくりどうぞ。<br>無料・登録不要。正解すると効果音が鳴ります。</p>
     </section>
   </main>
   <!-- game-info:start -->
@@ -58,6 +58,6 @@
 <!-- game-info:end -->
 <footer>© にくねこスタジオ <span>司会：おにく</span></footer>
   <noscript><p class="notice">このクイズにはJavaScriptが必要です。ブラウザの設定を確認してください。</p></noscript>
-  <script type="module" src="game.mjs?v=1"></script>
+  <script type="module" src="game.mjs?v=2"></script>
 </body>
 </html>
