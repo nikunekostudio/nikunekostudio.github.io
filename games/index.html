@@ -104,6 +104,63 @@
   <script src="game-filters.js" defer></script>
   <style>.shooter-cover{display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(#111d3bd9,#1d2548df),url('shooting-star-oniku-2/assets/backgrounds/stage01_forest.png') center 75%/cover;text-align:center;gap:20px;padding:28px}.shooter-cover p{font-weight:900;font-size:clamp(18px,3vw,30px);color:#ffe99a;margin:0;text-shadow:2px 3px #884766}.shooter-cover strong{display:block;font-size:1.8em;color:#ff8aaf}.shooter-cover>div{display:flex;align-items:flex-end;gap:14px}.game-art.shooter-cover img{width:65px;height:65px;object-fit:contain;image-rendering:pixelated}.game-art.shooter-cover img:nth-child(2){width:100px;height:100px;margin-bottom:15px}</style>
 
+
+  <style>
+    .page-header{min-height:0;padding-bottom:20px}
+    .page-title{margin-top:18px;font-size:clamp(32px,6vw,58px)}
+    .page-title small{margin-top:6px}
+    main{padding-top:10px}
+    .section-heading{margin-bottom:12px}
+    .game-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}
+    .game-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+    .game-card .game-art{min-height:0;aspect-ratio:16/9;overflow:hidden}
+    .game-card .game-art > img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+    .game-card .game-art.mahjong-cover > .mahjong-title-image{object-fit:cover}
+    .game-card .game-info{justify-content:start;min-width:0;padding:20px}
+    .game-info .status{margin-bottom:7px;letter-spacing:.02em}
+    .game-info h3{margin:0 0 6px;line-height:1.25;font-size:clamp(19px,2.5vw,27px)}
+    .game-info > p:not(.status){margin:0 0 11px;line-height:1.55}
+    .game-info .button{min-height:44px;line-height:1.2;padding:11px 13px}
+    .rank-disclosure{border-top:1px solid #5d5374}
+    .rank-disclosure summary{cursor:pointer;font-size:.875rem;padding:12px 20px;min-height:44px;color:#f5d586}
+    .rank-disclosure summary:focus-visible{outline:2px solid #77eaff;outline-offset:-4px}
+    .rank-disclosure .monthly{grid-template-columns:1fr;gap:9px;padding:12px 20px}
+    @media(max-width:700px){
+      .page-header{padding:10px 15px 14px}
+      .topbar{display:flex;align-items:center;gap:8px}
+      .brand{flex:0 0 66px;width:66px;height:36px}
+      .brand img{width:66px;height:66px;transform:translateY(-15px)}
+      .topbar nav{margin:0;gap:0 9px;justify-content:flex-end;font-size:11px;letter-spacing:0}
+      .topbar nav a{padding:5px 0}
+      .page-title{margin-top:13px}
+      main{padding:4px 14px 55px}
+      .section-heading h2{font-size:18px}
+      .section-heading p{margin-top:4px}
+      .game-list{grid-template-columns:1fr;gap:13px}
+      .game-card{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);grid-template-rows:none;align-items:start}
+      .game-card .game-art{align-self:start;margin:10px 0 10px 10px;border-radius:5px;aspect-ratio:4/3}
+      .game-card .game-info{padding:10px 11px 12px}
+      .game-info .status{padding:2px 5px}
+      .game-info h3{font-size:clamp(17px,5vw,22px)}
+      .game-info > p:not(.status){font-size:.9rem}
+      .game-art.shooter-cover{padding:4px;gap:4px}
+      .game-art.shooter-cover p{font-size:8px}
+      .game-art.shooter-cover>div{gap:2px}
+      .game-art.shooter-cover img,.game-art.shooter-cover img:nth-child(2){width:22px;height:22px;margin:0}
+      .company-cover .company-cover-title{font-size:10px;padding:2px 5px;border-width:1px;border-radius:3px}
+      .game-art.company-cover .company-cast img{width:24px;height:24px}
+      .game-art.sumomo-cover{width:auto;min-height:0;padding:4px;gap:3px}
+      .sumomo-cover::before{inset:3px}
+      .sumomo-cover::after{display:none}
+      .sumomo-cover .sumomo-cover-title{font-size:8px}
+      .sumomo-cover-title small{margin-bottom:2px}
+      .game-art.mahjong-cover .mahjong-cast-badges{display:none}
+      .stock-cover>*:not(.stock-chart,.stock-cat){display:none}
+      .stock-cover .stock-cat{width:49%;height:80%;right:0;bottom:0}
+      .rank-disclosure summary{padding-left:12px}
+    }
+  </style>
+
   <meta name="description" content="おにくのシューティングとランゲーム、AI画像クイズ、株式シミュレーション、恋愛診断を無料でプレイ。インストール不要のにくねこスタジオのブラウザゲーム一覧です。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://nikuneko.com/games/">
@@ -146,7 +203,7 @@
   <main>
     <div class="section-heading">
       <h2>公開中のゲーム</h2>
-      <p>作品が増えたらここに追加していきます。</p>
+      <p><span data-catalog-en="Free to play in your browser. No install needed.">基本無料。インストール不要で遊べます。</span></p>
     </div>
     <section class="game-filters" aria-label="ゲームの絞り込み" hidden>
       <div class="game-filter-categories" role="group" aria-label="ジャンル">
@@ -169,7 +226,7 @@
       <div class="game-card">
         <a class="game-art oniku-quiz-cover" href="oniku-quiz/" aria-label="一般おにくクイズをプレイ"><img src="oniku-quiz/thumbnail.png" alt="" width="1200" height="630"></a>
         <div class="game-info">
-          <p class="status">NEW · 20 RANDOM QUESTIONS</p>
+          <p class="status" data-catalog-en="Quiz · 20 questions">クイズ · 20問</p>
           <h3>一般おにくクイズ</h3>
           <p>メニューで見るあの名前、どこまで知ってる？ 部位・焼き鳥・世界の肉料理など200問から20問出題。司会のおにくと、100点満点を目指そう。</p>
           <a class="button" href="oniku-quiz/" aria-label="一般おにくクイズをプレイ">ゲームで遊ぶ ↗</a>
@@ -178,17 +235,23 @@
     </article>
     <article class="game-entry" id="nikuneko-company" data-category="simulation"><div class="game-card">
       <a class="game-art company-cover" href="nikuneko-company/" aria-label="株式会社にくねこ"><span class="company-cover-title">株式会社<br>にくねこ</span><span class="company-cast"><img src="nikuneko-company/assets/oniku.png" alt="" loading="lazy"><img src="nikuneko-company/assets/neko.png" alt="" loading="lazy"></span></a>
-      <div class="game-info"><p class="status">NEW · SIMULATION</p><h3>株式会社にくねこ</h3><p>写真で社員候補と出会い、採用して会社を大きくしよう。社員を集めて、オフィスやおうちの模様替えも楽しめます。</p><a class="button" href="nikuneko-company/">ゲームで遊ぶ ↗</a></div>
+      <div class="game-info">
+          <p class="status" data-catalog-en="Business simulation">経営シミュレーション</p>
+          <h3>株式会社にくねこ</h3><p>写真で社員候補と出会い、採用して会社を大きくしよう。社員を集めて、オフィスやおうちの模様替えも楽しめます。</p><a class="button" href="nikuneko-company/">ゲームで遊ぶ ↗</a></div>
     </div></article>
 
     <article class="game-entry" id="oniku-adventure-2" data-category="action"><div class="game-card">
       <a class="game-art" href="oniku-adventure-2/"><img src="oniku-adventure-2/assets/rhythm-rank-sss.webp" alt="たんぽぽリズムのSSSランクを祝うおにくと猫" width="960" height="540" loading="lazy"></a>
-      <div class="game-info"><p class="status">NEW · ADVENTURE</p><h3>みんなでつくる<br>おにくの冒険２</h3><p>刺身にたんぽぽを置いて燃料を買い、迷子の友だちを探しに洞窟を探索しよう。PC向け。</p><a class="button" href="oniku-adventure-2/">ゲームで遊ぶ ↗</a></div>
+      <div class="game-info">
+          <p class="status" data-catalog-en="Exploration adventure · Desktop recommended">探索アドベンチャー · PC向け</p>
+          <h3>みんなでつくる<br>おにくの冒険２</h3><p>刺身にたんぽぽを置いて燃料を買い、迷子の友だちを探しに洞窟を探索しよう。PC向け。</p><a class="button" href="oniku-adventure-2/">ゲームで遊ぶ ↗</a></div>
     </div></article>
 
     <article class="game-entry" id="nikuneko-puzzle" data-category="puzzle"><div class="game-card">
       <a class="game-art" href="nikuneko-puzzle/" style="background:#fbe4ce"><img src="nikuneko-puzzle/assets/nikuneko.png" alt="にくねこパズル広場のイラスト" width="1280" height="1280" loading="lazy"></a>
-      <div class="game-info"><p class="status">NEW · PUZZLE</p><h3>にくねこパズル広場</h3><p>絵をかいてパズルにしよう。みんなの作品も遊べます。</p><a class="button" href="nikuneko-puzzle/">ゲームで遊ぶ ↗</a></div>
+      <div class="game-info">
+          <p class="status" data-catalog-en="Puzzle · Create or play">パズル · 作る／遊ぶ</p>
+          <h3>にくねこパズル広場</h3><p>絵をかいてパズルにしよう。みんなの作品も遊べます。</p><a class="button" href="nikuneko-puzzle/">ゲームで遊ぶ ↗</a></div>
     </div></article>
 
     <article class="game-entry" id="oniku-mahjong" data-category="table"><div class="game-card">
@@ -200,21 +263,25 @@
           <span class="mahjong-cast-badge"><img src="oniku-mahjong/assets/cast/kani-mark.png" alt="" width="38" height="38"><span>かに</span></span>
         </span>
       </a>
-      <div class="game-info"><h3>おにく麻雀</h3><p>しいたけ・すもも・かにと二人打ち。相手をハコテンにして、ごほうびを解放。</p><a class="button" href="oniku-mahjong/">遊ぶ</a></div>
+      <div class="game-info">
+          <p class="status" data-catalog-en="Two-player mahjong">二人打ち麻雀</p>
+          <h3>おにく麻雀</h3><p>しいたけ・すもも・かにと二人打ち。相手をハコテンにして、ごほうびを解放。</p><a class="button" href="oniku-mahjong/">遊ぶ</a></div>
     </div></article>
 
     <article id="shooting-star-oniku-2-ranking" class="game-entry" data-monthly-game="shooting-star-oniku-2" data-category="action">
       <div class="game-card">
         <div class="game-art shooter-cover" role="img" aria-label="猫とかにを仲間に戦うシューティングスターおにく２"><p>シューティングスター<strong>おにく２</strong></p><div><img src="shooting-star-oniku-2/assets/player/neko_2.png" alt="" width="64" height="64"><img src="shooting-star-oniku-2/assets/player/oniku_3.png" alt="" width="64" height="64"><img src="shooting-star-oniku-2/assets/player/Kani.png" alt="" width="64" height="64"></div></div>
-        <div class="game-info"><p class="status">NEW · SHOOTING</p><h3>シューティングスター<br>おにく２</h3><p>猫とかにの仲間と増税への文句を届けに。アイテムを重ね買いして挑む縦スクロールシューティング。</p><a class="button" href="shooting-star-oniku-2/">ゲームで遊ぶ ↗</a></div>
+        <div class="game-info">
+          <p class="status" data-catalog-en="Vertical scrolling shooter">縦スクロールシューティング</p>
+          <h3>シューティングスター<br>おにく２</h3><p>猫とかにの仲間と増税への文句を届けに。アイテムを重ね買いして挑む縦スクロールシューティング。</p><a class="button" href="shooting-star-oniku-2/">ゲームで遊ぶ ↗</a></div>
       </div>
-      <section class="monthly" aria-label="シューティングスターおにく２の月間ランキング"><div><h4>今月のTOP 3</h4><p data-monthly-status role="status">ランキングを読み込み中です。</p></div><div><div class="monthly-board"><ol data-monthly-list></ol></div><div class="monthly-board"><div class="monthly-board-title"><h5>先月の確定TOP 3</h5><p data-previous-status role="status">読み込み中…</p></div><ol data-previous-list></ol></div></div></section>
+      <details class="rank-disclosure"><summary data-catalog-en="Monthly rankings">月間ランキング</summary><section class="monthly" aria-label="シューティングスターおにく２の月間ランキング"><div><h4>今月のTOP 3</h4><p data-monthly-status role="status">ランキングを読み込み中です。</p></div><div><div class="monthly-board"><ol data-monthly-list></ol></div><div class="monthly-board"><div class="monthly-board-title"><h5>先月の確定TOP 3</h5><p data-previous-status role="status">読み込み中…</p></div><ol data-previous-list></ol></div></div></section></details>
     </article>
     <article class="game-entry" data-category="diagnosis" data-themes="stocks">
       <div class="game-card">
         <div class="game-art sumomo-cover" role="img" aria-label="すももちゃんの恋の気配値相談室"><div class="sumomo-avatar" aria-hidden="true"></div><p class="sumomo-cover-title" aria-hidden="true"><small>すももちゃんの</small><strong>恋の気配値</strong><span>相談室</span></p></div>
         <div class="game-info">
-          <p class="status">NEW · LOVE CONSULTATION</p>
+          <p class="status" data-catalog-en="Love advice">恋愛相談</p>
           <h3>すももちゃんの<br>恋の気配値相談室</h3>
           <p>その恋、いまどんな気配？<br>すももちゃんがあなたの恋を株に例えて診断してくれるよ。</p>
           <a class="button" href="sumomo-love/" aria-label="すももちゃんの恋の気配値相談室をプレイ">すももちゃんに相談する ↗</a>
@@ -225,7 +292,7 @@
       <div class="game-card">
         <div class="game-art personality"><img src="kabukura225/thumbnail.svg?v=20261016c" alt="株225性格診断のタイトル画面" width="712" height="420"><span class="thumb-cat" aria-hidden="true"></span></div>
         <div class="game-info">
-          <p class="status">NEW · 32 PERSONALITY TYPES</p>
+          <p class="status" data-catalog-en="Personality quiz · 32 types">性格診断 · 32タイプ</p>
           <h3>株225<br>性格診断</h3>
           <p>相場での考え方や過ごし方から、あなたに近い株クラタイプを全32タイプから診断します。</p>
           <a class="button" href="kabukura225/" aria-label="株225性格診断をプレイ">診断してみる ↗</a>
@@ -236,13 +303,13 @@
       <div class="game-card">
         <div class="game-art stock-cover" role="img" aria-label="俺が売ったら、あがった。手を下ろした猫の案内役"><svg class="stock-chart" viewBox="0 0 730 280" preserveAspectRatio="none" aria-hidden="true"><path d="M0 82L80 112 120 94 190 161 230 140 305 209 360 185 420 231 470 207 505 238" fill="none" stroke="#a15468" stroke-width="3"/><path d="M505 238L540 174 585 191 630 88 668 119 730 24" fill="none" stroke="#61a4ac" stroke-width="3"/></svg><p class="stock-kicker">●　架空銘柄 ／ にくねこホールディングス</p><p class="stock-title">俺が売ったら、<span>あがった。</span></p><div class="stock-line"></div><div class="stock-cat" aria-hidden="true"></div><span class="stock-bubble">ここが底のはず……</span><p class="stock-description">下がる株価、増える含み損。<br>ナンピンする？ それとも損切り？<small>あなたが売った後に待つ未来とは……。</small></p></div>
         <div class="game-info">
-          <p class="status">NEW · CR225 MINI GAME</p>
+          <p class="status" data-catalog-en="Stock simulation · Up to 3 min">株シミュレーション · 最大3分</p>
           <h3>俺が売ったら、<br>あがった。</h3>
           <p>下がる株価、増える含み損。ナンピンする？損切りする？売却後に相場の答え合わせができる、最大3分のブラウザ株ゲーム。</p>
           <a class="button" href="orega-utta/" aria-label="俺が売ったら、あがった。をプレイ">ゲームで遊ぶ ↗</a>
         </div>
       </div>
-          <section class="monthly" aria-label="俺が売ったら、あがった。の月間利益ランキング">
+          <details class="rank-disclosure"><summary data-catalog-en="Monthly rankings">月間ランキング</summary><section class="monthly" aria-label="俺が売ったら、あがった。の月間利益ランキング">
         <div><h4>今月の利益TOP 3</h4><p data-monthly-status role="status">ランキングを読み込み中です。</p></div>
         <div>
           <div class="monthly-board"><ol data-monthly-list></ol></div>
@@ -251,18 +318,18 @@
             <ol data-previous-list></ol>
           </div>
         </div>
-      </section></article>
+      </section></details></article>
     <article class="game-entry" data-monthly-game="tobe-oniku" data-category="action">
       <div class="game-card">
         <div class="game-art"><img src="../assets/tobe-oniku-preview.png" alt="飛べ！おにく！のタイトル画面" width="712" height="648"></div>
         <div class="game-info">
-          <p class="status">PLAY IN BROWSER</p>
+          <p class="status" data-catalog-en="Arcade · Launch">アクション · 飛ばす</p>
           <h3>飛べ！おにく！</h3>
           <p>おにくを飛ばして遊ぶ、ブラウザゲーム。</p>
           <a class="button" href="tobe-oniku/" aria-label="飛べ！おにく！をプレイ">ゲームで遊ぶ ↗</a>
         </div>
       </div>
-      <section class="monthly" aria-label="飛べ！おにく！の月間ランキング">
+      <details class="rank-disclosure"><summary data-catalog-en="Monthly rankings">月間ランキング</summary><section class="monthly" aria-label="飛べ！おにく！の月間ランキング">
         <div><h4>今月のTOP 3</h4><p data-monthly-status role="status">ランキングを読み込み中です。</p></div>
         <div>
           <div class="monthly-board"><ol data-monthly-list></ol></div>
@@ -271,19 +338,19 @@
             <ol data-previous-list></ol>
           </div>
         </div>
-      </section>
+      </section></details>
     </article>
     <article id="hashire-oniku-ranking" class="game-entry" data-monthly-game="hashire-oniku" data-category="action">
       <div class="game-card">
         <div class="game-art run"><img src="hashire-oniku/thumbnail.png" alt="走れ！おにく！のゲーム画面" width="215" height="139"></div>
         <div class="game-info">
-          <p class="status">PLAY IN BROWSER</p>
+          <p class="status" data-catalog-en="Arcade · Runner">アクション · ランゲーム</p>
           <h3>走れ！おにく！</h3>
           <p>ジャンプとしゃがみで障害物をよけて走る、ブラウザゲーム。</p>
           <a class="button" href="hashire-oniku/" aria-label="走れ！おにく！をプレイ">ゲームで遊ぶ ↗</a>
         </div>
       </div>
-      <section class="monthly" aria-label="走れ！おにく！の月間ランキング">
+      <details class="rank-disclosure"><summary data-catalog-en="Monthly rankings">月間ランキング</summary><section class="monthly" aria-label="走れ！おにく！の月間ランキング">
         <div><h4>今月のTOP 3</h4><p data-monthly-status role="status">ランキングを読み込み中です。</p></div>
         <div>
           <div class="monthly-board"><ol data-monthly-list></ol></div>
@@ -292,13 +359,13 @@
             <ol data-previous-list></ol>
           </div>
         </div>
-      </section>
+      </section></details>
     </article>
     <article class="game-entry" data-category="quiz">
       <div class="game-card">
         <div class="game-art quiz"><img src="ai-or-not/thumbnail.svg" alt="AI or NOT?のタイトル画面" width="712" height="420"></div>
         <div class="game-info">
-          <p class="status">PLAY IN BROWSER</p>
+          <p class="status" data-catalog-en="Image quiz · 10 questions">画像クイズ · 10問</p>
           <h3>AI or NOT?</h3>
           <p>画像を見て、AIで作られたものか見破る10問クイズ。</p>
           <a class="button" href="ai-or-not/" aria-label="AI or NOT?をプレイ">ゲームで遊ぶ ↗</a>
@@ -309,7 +376,7 @@
       <div class="game-card">
         <div class="game-art quiz"><img src="quiz/thumbnail.svg?v=20261016a" alt="株の常識クイズのタイトル画面" width="712" height="420"></div>
         <div class="game-info">
-          <p class="status">NEW · 10 RANDOM QUESTIONS</p>
+          <p class="status" data-catalog-en="Stock quiz · 10 questions per round">株クイズ · 各10問</p>
           <h3>株の常識クイズ</h3>
           <p>株式の基本を学ぶ初級編と、指標・信用・先物を扱う中級編。各20問から毎回10問をランダム出題。</p>
           <a class="button" href="quiz/" aria-label="株の常識クイズの難易度を選ぶ">難易度を選ぶ ↗</a>
@@ -330,6 +397,23 @@
   <script src="../assets/monthly-config.js"></script>
   <script src="monthly-scores.js?v=shooter-ranking-20261021" defer></script>
   <script src="../i18n.js"></script>
+  <script>
+    if (document.documentElement.lang === 'en') {
+      document.querySelectorAll('[data-catalog-en]').forEach(el => { el.textContent = el.dataset.catalogEn; });
+    }
+    // A ranking link shared elsewhere should still show the board without an extra click.
+    function revealLinkedRanking() {
+      if (!location.hash) return;
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      const entry = document.getElementById(id);
+      if (!entry) return;
+      const disclosure = entry.querySelector('.rank-disclosure');
+      if (disclosure) disclosure.open = true;
+    }
+    revealLinkedRanking();
+    window.addEventListener('hashchange', revealLinkedRanking);
+  </script>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b0ebae13abad4e738176a8c4336b03ff"}'></script>
   <!-- End Cloudflare Web Analytics -->

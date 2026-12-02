@@ -14,16 +14,6 @@
     html,body{margin:0;min-height:100%;background:#fbfaf5;color:#181817;font-family:Arial,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
     a{color:inherit}
     a:focus-visible{outline:2px solid #ca2528;outline-offset:4px}
-    .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:#fbfaf5 url('assets/hero-bg.webp') center bottom/cover no-repeat}
-    nav{position:absolute;z-index:2;top:34px;right:6vw;display:flex;align-items:center;gap:clamp(12px,3vw,42px);font:600 14px/1.2 monospace;letter-spacing:.08em;white-space:nowrap}
-    nav a{text-decoration:none;padding-bottom:9px;border-bottom:3px solid transparent}
-    nav a[aria-current="page"],nav a:hover{border-bottom-color:#d52b2b}
-    h1{margin:0}
-    .logo{position:absolute;z-index:1;left:50%;top:42%;transform:translate(-50%,-50%);width:min(60vw,720px);height:auto;mix-blend-mode:multiply}
-    .hero-action{position:absolute;z-index:2;left:50%;top:60%;transform:translateX(-50%);white-space:nowrap}
-    .hero-characters{position:absolute;z-index:1;bottom:4.5%;left:50%;transform:translateX(-50%);display:flex;align-items:end;justify-content:center;gap:clamp(0px,1.5vw,22px);width:min(92vw,600px);pointer-events:none}
-    .hero-characters img{display:block;width:32%;height:auto;image-rendering:pixelated;filter:drop-shadow(0 4px 0 #3d4e2c50)}
-    .hero-characters img:nth-child(2){width:35%;margin-bottom:2%}
     .content{max-width:920px;margin:0 auto;padding:72px 24px 88px}
     .welcome{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:48px}
     .intro{margin:0;font-size:clamp(18px,2.4vw,23px);font-weight:700;line-height:1.8}
@@ -37,11 +27,6 @@
     .about{margin-top:64px;padding-top:38px;border-top:2px solid #242424}
     footer{padding:25px 24px 38px;text-align:center;font-size:13px}
     @media(max-width:700px){
-      nav{left:10px;right:10px;top:22px;justify-content:center;gap:clamp(7px,2.5vw,18px);font-size:clamp(10px,2.4vw,12px)}
-      .logo{top:40%;width:min(90vw,560px)}
-      .hero-action{top:58%}
-      .hero-characters{bottom:5%;width:min(96vw,440px)}
-      .hero{background-size:auto 100%}
       .content{padding:56px 20px 70px}
       .welcome{gap:8px}
       .walking-cat{width:76px;height:76px}
@@ -49,6 +34,18 @@
       .card{min-height:0;padding:24px}
     }
     @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+:root{--paper:#fbfaf5;--ink:#211f19;--red:#a82227;--soft:#eef1e4;--line:#dedbd0}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}a{color:inherit}a:focus-visible{outline:3px solid var(--red);outline-offset:4px}img{display:block;max-width:100%;height:auto}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.home-head{border-bottom:1px solid var(--line)}.bar{min-height:65px;display:flex;align-items:center;justify-content:space-between;gap:14px}.wordmark{font-weight:900;text-decoration:none;line-height:1.3}.wordmark small{display:block;color:var(--red);font-size:.8rem;letter-spacing:.16em}.main-nav{display:flex;align-items:center;gap:6px}.main-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:7px;text-decoration:none;white-space:nowrap;font-size:.875rem;font-weight:750}.main-nav a:hover{color:var(--red);background:#f2efe6}.hero{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:stretch;margin:16px 0 30px}.hero-intro{position:relative;display:flex;flex-direction:column;justify-content:center;padding:30px;background:var(--soft);border:1px solid #d9e1ce;border-radius:18px;overflow:hidden}.logo{width:190px;height:64px;object-fit:contain;object-position:left center;margin:0 0 13px;mix-blend-mode:multiply}.hero-intro h1{font-size:clamp(1.5rem,3.1vw,2.45rem);line-height:1.25;letter-spacing:-.045em;margin:0}.hero-intro p{margin:.45em 0 0}.cast{display:flex;gap:5px;margin:14px 0 -6px}.cast img{width:64px;aspect-ratio:1;object-fit:contain;image-rendering:pixelated}.feature{background:#fffefa;border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 #ead9c9;overflow:hidden}.cover{width:100%;aspect-ratio:1200/630;object-fit:contain;background:#fae5d5}.feature-inner{padding:16px 20px}.tag{color:var(--red);font-weight:800;font-size:.875rem;margin:0 0 4px}.feature h2,.diary h2{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;margin:0}.desc{margin:5px 0 11px}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.play{padding:9px 19px;min-height:44px;background:var(--red);color:white;border-radius:9px;text-decoration:none;font-weight:850}.play:hover{background:#861d22}.list{padding:7px 0;font-weight:700}.diary{border-top:1px solid var(--line);display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:center;padding:22px 0}.diary img{border-radius:9px;aspect-ratio:3/2;object-fit:cover}.diary h2 a{text-decoration:none}.diary a:hover{text-decoration:underline}.diary p:last-child{margin:4px 0 0}
+@media(max-width:700px){.wrap{width:calc(100% - 32px)}.bar{min-height:0;display:block}.wordmark{display:inline-flex;align-items:baseline;gap:8px;padding-top:8px;font-size:.9rem;min-height:30px}.wordmark small{order:2;font-size:.64rem;letter-spacing:.1em}.main-nav{display:flex;flex-wrap:wrap;gap:0;justify-content:space-between}.main-nav a{padding:0 1px;border-radius:0}.main-nav a:focus-visible{outline-offset:-3px}.hero{grid-template-columns:1fr;gap:12px;margin:9px 0 21px}.hero-intro{padding:11px 14px;min-height:80px;padding-right:88px}.logo{width:114px;height:30px;margin:0 0 3px}.hero-intro h1{font-size:1.25rem;letter-spacing:-.04em}.hero-intro p{display:none}.cast{position:absolute;right:4px;bottom:5px;margin:0;gap:0}.cast img{width:42px}.cast img:last-child{display:none}.feature-inner{padding:10px 13px 12px}.feature .desc{margin:4px 0 8px}.diary{grid-template-columns:100px 1fr;gap:12px;padding:15px 0}.diary h2{font-size:1.15rem}}
+@media(max-width:365px){.wrap{width:calc(100% - 24px)}.main-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch}.hero-intro{padding-right:75px}.hero-intro h1{font-size:1.05rem}.cast img{width:34px}}
+
+.home-head .wordmark { padding-inline: 2px; }
+.logo-window{position:relative;width:190px;aspect-ratio:3.87;overflow:hidden;margin:0 0 13px;mix-blend-mode:multiply}
+.logo-window .logo{position:absolute;inset:50% auto auto 50%;width:161%;height:auto;max-width:none;margin:0;transform:translate(-50%,-50%)}
+.content{padding-top:27px}
+@media(max-width:700px){.logo-window{width:114px;margin-bottom:5px}.content{padding-top:24px}.main-nav a{min-width:42px}}
+@media(max-width:380px){.main-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch}}
+@media(min-width:381px) and (max-width:430px){html[lang=en] .main-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch}}
   </style>
 
   <meta name="description" content="にくねこスタジオ（旧名：にくねこ企画）の公式サイト。おにくのアクション、シューティング、株ゲーム、AI画像クイズなどの無料ブラウザゲームと、キャラクター・制作日記・グッズを紹介します。">
@@ -88,26 +85,27 @@
     }
   </script>
 
-  <header class="hero" id="home">
-    <nav aria-label="メインメニュー">
-      <a href="#home" aria-current="page">HOME</a>
-      <a href="games/">GAMES</a>
-      <a href="blog/">BLOG</a>
-      <a href="gallery/">GALLERY</a>
-      <a href="shop/">SHOP</a>
-      <a href="/anime/">YouTube</a>
-      <a href="#about">ABOUT</a>
-    </nav>
-    <h1><img class="logo" src="assets/logo.png" alt="にくねこスタジオ（NIKUNEKO STUDIO）" width="1984" height="1984"></h1>
-    <a class="button hero-action" href="games/">ゲームを見る ↗</a>
-    <div class="hero-characters" aria-label="にくねこスタジオのキャラクター">
-      <img src="assets/shiitake.png" alt="しいたけ" width="1280" height="1280">
-      <img src="assets/oniku.png" alt="おにく" width="1280" height="1280">
-      <img src="assets/kani.png" alt="かに" width="1280" height="1280">
+  <header class="home-head" id="home">
+    <div class="wrap bar">
+      <a class="wordmark" href="#home" aria-current="page"><small>NIKUNEKO STUDIO</small><span data-home-en="Home">にくねこスタジオ</span></a>
+      <nav class="main-nav" aria-label="メインメニュー">
+        <a href="games/" data-home-en="Games">ゲーム</a>
+        <a href="blog/" data-home-en="Blog">日記</a>
+        <a href="gallery/" data-home-en="Gallery">ギャラリー</a>
+        <a href="shop/" data-home-en="Shop">ショップ</a>
+        <a href="/anime/">YouTube</a>
+        <a href="#about" data-home-en="About">スタジオ</a>
+      </nav>
     </div>
   </header>
 
-  <main class="content">
+  <main>
+    <div class="wrap">
+<div class="hero"><section class="hero-intro"><div class="logo-window"><img class="logo" src="assets/logo.png" alt="" width="1984" height="1984"></div><h1 data-home-en="Fancy a quick game?">ちょっと、遊んでいく？</h1><p data-home-en="Free browser games from Oniku and friends.">おにくたちの無料ブラウザゲーム。</p><div class="cast" aria-hidden="true"><img src="assets/oniku.png" alt="" width="1280" height="1280"><img src="assets/shiitake.png" alt="" width="1280" height="1280"><img src="assets/kani.png" alt="" width="1280" height="1280"></div></section>
+<article class="feature"><img class="cover" src="games/oniku-quiz/thumbnail.png" width="1200" height="630" alt="一般おにくクイズのタイトルイラスト" fetchpriority="high"><div class="feature-inner"><p class="tag" data-home-en="Featured · Free quiz">ピックアップ · 無料クイズ</p><h2 data-home-en="General Meat Quiz">一般おにくクイズ</h2><p class="desc" data-home-en="Test your meat knowledge with Oniku in 20 questions.">牛タンはどの部位？ おにくと20問に挑戦。</p><div class="actions"><a class="play" href="games/oniku-quiz/" data-home-en="Play now">今すぐ遊ぶ</a><a class="list" href="games/" data-home-en="More games">ほかのゲーム</a></div></div></article></div>
+<article class="diary"><img src="blog/sumomo-diary-05/images/sumomo-diary-05.jpg" width="1536" height="1024" alt="" loading="lazy"><div><p class="tag" data-home-en="Sumomo’s Diary · Episode 5">すももちゃん日記 · 第5話</p><h2><a href="blog/sumomo-diary-05/" data-home-en="My Treat Today">今日はわたしのおごり</a></h2><p data-home-en="Freshly baked sweets for everyone today.">焼きたてのあじまんを、今日はみんなで。</p></div></article>
+    </div>
+    <div class="content">
     <div class="welcome">
       <p class="intro">にくねこスタジオは、おにく氏デザインのゲームやオリジナルアイテムを公開していきます。</p>
       <img class="walking-cat" src="assets/arukuneko.GIF" alt="歩くねこのドット絵アニメーション" width="384" height="384" loading="lazy">
@@ -142,9 +140,17 @@
       <p>おにく氏のデザイン及びイラストの著作権は、おにく氏に帰属します。にくねこスタジオは、おにく氏の許諾を受けてこれらを利用しています。</p>
       <p>お問い合わせは <a href="https://x.com/nikunekokikaku" target="_blank" rel="noopener noreferrer">公式 X（@nikunekokikaku）</a> までご連絡ください。</p>
     </section>
+    </div>
   </main>
   <footer>© 2026 にくねこスタジオ · <a href="https://x.com/nikunekokikaku" target="_blank" rel="noopener noreferrer">公式X</a> · <a href="terms/">利用規約</a> · <a href="privacy/">プライバシーポリシー</a></footer>
   <script src="i18n.js"></script>
+  <script>
+    if (document.documentElement.lang === 'en') {
+      document.querySelectorAll('[data-home-en]').forEach(el => { el.textContent = el.dataset.homeEn; });
+      document.querySelector('.main-nav').setAttribute('aria-label', 'Main menu');
+      document.querySelector('.cover').alt = 'General Meat Quiz cover art';
+    }
+  </script>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b0ebae13abad4e738176a8c4336b03ff"}'></script>
   <!-- End Cloudflare Web Analytics -->
