@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 57 50">
+ <defs>
+ <linearGradient id="paper" x2="80%" y2="100%"><stop stop-color="#bb6375"/><stop offset=".56" stop-color="#88384e"/><stop offset="1" stop-color="#522c43"/></linearGradient>
+ <linearGradient id="ribbon"><stop stop-color="#a7714b"/><stop offset=".42" stop-color="#f7d6a0"/><stop offset=".72" stop-color="#f2c88a"/><stop offset="1" stop-color="#a97953"/></linearGradient>
+ <pattern id="print" width="13" height="12" patternUnits="userSpaceOnUse"><path d="M6 1v8m-4-4h8m-7-3 6 6m0-6L3 8" stroke="#f7d6a0" stroke-opacity=".3" stroke-width=".55"/><circle cx="12" cy="10" r=".6" fill="#f7d6a0" opacity=".38"/></pattern>
+ <clipPath id="clip"><polygon points="0,50 0,18 33.06,0 57,20 57,50"/></clipPath>
+ </defs>
+ <g clip-path="url(#clip)">
+ <polygon points="0,50 0,18 33.06,0 57,20 57,50" fill="url(#paper)" stroke="#522c43" stroke-width="3"/>
+ <rect width="57" height="50" fill="url(#print)"/>
+ <polygon points="0,50 0,18 33.06,0 57,20 57,50" fill="none" stroke="#f7d6a0" stroke-width="1.5" opacity=".48"/>
+ <path d="M0 46h57" stroke="#522c43" stroke-width="4" opacity=".65"/>
+ <rect x="29" width="8" height="50" fill="url(#ribbon)"/>
+ <path d="M0 32h57" stroke="#522c43" stroke-opacity=".35" stroke-width="8"/><path d="M0 31h57" stroke="#f7d6a0" stroke-opacity=".92" stroke-width="5"/>
+ <g transform="translate(33 13)"><path d="M0 1C-10-10-18-8-14-2Q-11 2 0 1c10-11 18-9 14-3Q11 2 0 1Z" fill="#bb6375" stroke="#f7d6a0" stroke-width="1.5"/><path d="m-2 2-5 10 5-1 3-7 5 9 5 1-8-12" fill="#f7d6a0"/><circle cx="0" cy="1" r="2.4" fill="#fff0bb"/></g>
+ </g></svg>

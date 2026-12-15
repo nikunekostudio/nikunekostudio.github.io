@@ -1,0 +1,20 @@
+/* Winter market skin. Canvas collision geometry is unchanged. */
+.game{background:#132836 url('winter-village.svg') center/cover no-repeat}
+.pane:not(.center){background:linear-gradient(transparent 22%,#12232ecd 57%,#0c1926 100%)}
+@media(max-height:490px) and (orientation:landscape){.pane:not(.center){background:linear-gradient(90deg,transparent 34%,#0c1926f8 64%)}}
+.center{background:#0b1724b8}
+.center .card,.piece-card,.tile{background:linear-gradient(155deg,#294249f9,#172731f7);border-color:#b88d64a8;box-shadow:inset 0 1px 0 #ffebc820,0 6px 20px #06121b60}
+.piece-card:hover,.piece-card[aria-pressed=true]{background:linear-gradient(#365352,#213b45);border-color:#ffdf9d}
+#first-guide{background:#162b37f5;border-color:#cfa36d;box-shadow:0 10px 30px #081322a8}
+button:not(.main-btn,.piece-card){background:#20343e;border-color:#9e7b61}
+button:not(.main-btn,.piece-card):hover{background:#35505a}
+.counts button[aria-pressed=true]{background:#edd09a;color:#2c2224;border-color:#ffe6b4}
+.main-btn{background:linear-gradient(#fff0c2 0%,#e9b774 51%,#d19558 100%);border-color:#ffe8b5;box-shadow:inset 0 1px 0 #fff5d5,0 4px 18px #c58d574a}
+#menu .title-logo{width:min(100%,460px);margin:0 auto;line-height:0}
+#menu .title-logo img{display:block;width:100%;height:auto}
+.rules-short{font-size:clamp(.9rem,3.5vw,1.05rem);color:#ffeed1}
+@media(max-height:490px) and (orientation:landscape){#menu .title-logo{max-width:min(100%,345px)}.rules-short{font-size:.88rem}}
+#share-text{background:#132630}
+.gift-thumb.art-preview{box-shadow:none;background-color:transparent!important;background-position:center;background-repeat:no-repeat;background-size:contain;clip-path:none!important}
+.gift-thumb.art-preview:after{display:none}
+.notice{color:#ffeac1;text-shadow:0 2px 5px #091521,0 0 15px #142736;font-size:clamp(1.1rem,4vw,1.75rem)}
