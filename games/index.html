@@ -222,6 +222,17 @@
     </section>
     <p class="game-filter-empty" hidden><span data-empty-text>条件に合うゲームはまだありません。</span> <button type="button" data-filter-reset data-en="Show all games">すべて表示する</button></p>
     <div class="game-list" id="game-list">
+    <article class="game-entry" data-category="puzzle" id="christmas-tower">
+      <div class="game-card">
+        <a class="game-art" data-tower-link href="https://nikuneko-christmas-present-tower.morinohitomi.chatgpt.site/" aria-label="にくねこ クリスマスタワーをプレイ"><img src="../assets/nikuneko-christmas-tower-cover.webp" alt="" width="1200" height="675"></a>
+        <div class="game-info">
+          <p class="status" data-catalog-en="Christmas · 1–4 players">クリスマス · 1〜4人</p>
+          <h3 data-catalog-en="Nikuneko Christmas Tower">にくねこ クリスマスタワー</h3>
+          <p data-catalog-en="Stack gifts and the Nikuneko crew without letting them fall off the platform.">おにくたちとプレゼントを積もう。台から落ちたら終了！</p>
+          <a class="button" data-tower-link href="https://nikuneko-christmas-present-tower.morinohitomi.chatgpt.site/" data-catalog-en="Play in browser ↗">ゲームで遊ぶ ↗</a>
+        </div>
+      </div>
+    </article>
     <article class="game-entry" data-category="action" id="nikuneko-race">
       <div class="game-card">
         <a class="game-art" href="https://nikuneko-garage-trial.morinohitomi.chatgpt.site/" aria-label="九州では隕石がよく落ちてくるをプレイ"><img src="../assets/nikuneko-race-cover.webp" alt="" width="1200" height="675"></a>
@@ -411,6 +422,12 @@
   <script>
     if (document.documentElement.lang === 'en') {
       document.querySelectorAll('[data-catalog-en]').forEach(el => { el.textContent = el.dataset.catalogEn; });
+      document.querySelectorAll('[data-tower-link]').forEach(link => {
+        const url = new URL(link.href);
+        url.searchParams.set('lang', 'en');
+        link.href = url.href;
+      });
+      document.querySelector('#christmas-tower .game-art').setAttribute('aria-label', 'Play Nikuneko Christmas Tower');
     }
     // A ranking link shared elsewhere should still show the board without an extra click.
     function revealLinkedRanking() {
