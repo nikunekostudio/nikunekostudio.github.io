@@ -8,6 +8,7 @@
 #piece-tray[data-guide="pick"] .piece-card{border-color:#ffdc93;box-shadow:0 0 0 2px #ffdc9352,0 0 20px #ffa16935}
 #piece-tray[data-guide="pick"] .piece-card small{color:#fff1ba}
 @media(max-height:490px) and (orientation:landscape){#first-guide{left:42%;top:48%;max-width:47%;padding:7px 9px;font-size:.83rem}}
+#share-x{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 14px;border:1px solid #865876;border-radius:13px;background:#41263f;color:inherit;font-weight:800;text-decoration:none;touch-action:manipulation}#share-x:hover{background:#58324f}#share-x:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 #share-status{margin:.4rem 0 0;font-size:.83rem;color:#ffdf9e}#share-text{width:100%;margin-top:8px;padding:8px;border:1px solid #ac7c98;border-radius:8px;background:#24162b;color:#fff3dc;font:inherit;font-size:16px;resize:none}
 html[data-tower-play],html[data-tower-play] body{overflow:hidden;overscroll-behavior:none}
 html[data-tower-play] .game{position:fixed;inset:0;min-height:0}
@@ -28,7 +29,7 @@ html[data-tower-play] .game{position:fixed;inset:0;min-height:0}
 <div id="controls" class="controls" hidden><button id="lx" aria-label="左へ" data-en-label="Move left">◀</button><button id="rx" aria-label="右へ" data-en-label="Move right">▶</button><button id="drop" class="main-btn" data-en="Drop">落とす</button><button id="end" data-en="End turn">交代する</button></div>
 <section class="pane" id="menu"><div class="card"><h1 class="title-logo"><img id="title-art" src="art/title-ja.svg" width="680" height="242" alt="にくねこ クリスマスタワー"></h1><p class="rules-short" data-en="Drag and stack the pieces. If one falls off the platform, the game ends!">ピースを引っぱって積もう。台から落ちたら終了！</p><div class="counts" aria-label="プレイ人数" data-en-label="Number of players"><button data-n="1" aria-pressed="false" data-en="1 player">1人</button><button data-n="2" aria-pressed="true" data-en="2 players">2人</button><button data-n="3" aria-pressed="false" data-en="3 players">3人</button><button data-n="4" aria-pressed="false" data-en="4 players">4人</button></div><p class="sub" id="modeHint" data-en="Share one device. Up to 3 drops per turn.">1台で交代、1ターン3個まで。</p><button id="start" class="main-btn" data-en="Start game">パーティー開始</button><a class="language-link" id="language-link" href="?lang=en" lang="en" hreflang="en">English</a></div></section>
 <section class="pane center" id="handoff" hidden><div class="card"><p class="tag">NEXT PLAYER</p><h2 id="whosNext" data-en="Player 2’s turn">2人目の番</h2><p id="handoffText" data-en="Keep the stack going. Pass the device to the next player.">積んだタワーはそのまま。端末を渡してね。</p><button class="main-btn" id="ready" data-en="Ready">準備OK</button></div></section>
-<section class="pane center" id="results" hidden><div class="card"><p class="tag">PARTY RECORD</p><h2 id="resultTitle" tabindex="-1" data-en="The tower fell!">タワーがくずれた！</h2><p class="headline" id="total"></p><p class="sub" id="resultDetail"></p><p id="best"></p><div class="buttonrow"><button class="main-btn" id="again" data-en="Play again">もう一回</button><button id="players" data-en="Change players">人数を選び直す</button><button id="share-score" hidden data-en="Share score">記録を共有</button></div><p id="share-status" role="status" hidden></p><textarea id="share-text" aria-label="共有する記録" data-en-label="Score to share" rows="3" readonly hidden></textarea></div></section>
+<section class="pane center" id="results" hidden><div class="card"><p class="tag">PARTY RECORD</p><h2 id="resultTitle" tabindex="-1" data-en="The tower fell!">タワーがくずれた！</h2><p class="headline" id="total"></p><p class="sub" id="resultDetail"></p><p id="best"></p><div class="buttonrow"><button class="main-btn" id="again" data-en="Play again">もう一回</button><button id="players" data-en="Change players">人数を選び直す</button><a id="share-x" hidden data-en="Share on X" target="_blank" rel="noopener noreferrer">Xで共有</a><button id="share-score" hidden data-en="Share score">記録を共有</button></div><p id="share-status" role="status" hidden></p><textarea id="share-text" aria-label="共有する記録" data-en-label="Score to share" rows="3" readonly hidden></textarea></div></section>
 </main>
 <script src="vendor/matter-0.20.0.min.js"></script>
 <script>
@@ -300,12 +301,19 @@ function lose(p,now){
  edgeFx={left:p.body.position.x<DECK.left,start:now};mergeFx=null;hud();
  setTimeout(()=>{if(mode==='lost')result()},850);
 }
-function result(){mode='result';E('results').hidden=false;E('controls').hidden=true;E('hud').hidden=true;notice('');E('resultTitle').textContent=tr('台の横に落ちた！','A piece fell off!');E('total').textContent=tr(score+'個 のせた！',score+' stacked!');E('resultDetail').textContent=party===1?tr('1人で挑戦','Solo challenge'):tr((player+1)+'人目で落下。'+party+'人のチーム記録','The piece fell on Player '+(player+1)+'’s turn. '+party+'-player team score.');const key='nikunekoOpenTowerBest'+party,old=+read(key,0)||0,best=Math.max(score,old);save(key,best);E('best').textContent=(score>old?tr('新記録！　','New record! '):'')+tr('ベスト '+best+'個','Best: '+best);E('share-score').hidden=party!==1;E('share-status').hidden=true;E('share-text').hidden=true;shareSession++;E('resultTitle').focus({preventScroll:true})}
+function result(){mode='result';E('results').hidden=false;E('controls').hidden=true;E('hud').hidden=true;notice('');E('resultTitle').textContent=tr('台の横に落ちた！','A piece fell off!');E('total').textContent=tr(score+'個 のせた！',score+' stacked!');E('resultDetail').textContent=party===1?tr('1人で挑戦','Solo challenge'):tr((player+1)+'人目で落下。'+party+'人のチーム記録','The piece fell on Player '+(player+1)+'’s turn. '+party+'-player team score.');const key='nikunekoOpenTowerBest'+party,old=+read(key,0)||0,best=Math.max(score,old);save(key,best);E('best').textContent=(score>old?tr('新記録！　','New record! '):'')+tr('ベスト '+best+'個','Best: '+best);const x=E('share-x');x.hidden=party!==1;if(party===1)x.href=scoreShareIntent(score);else x.removeAttribute('href');E('share-score').hidden=party!==1;E('share-status').hidden=true;E('share-text').hidden=true;shareSession++;E('resultTitle').focus({preventScroll:true})}
 let shareSession=0;
+function scoreShareText(count){
+ return tr('🎄 にくねこ クリスマスタワー\nひとりモードで '+count+'個積んだよ！','🎄 Nikuneko Christmas Tower\nI stacked '+count+' '+(count===1?'piece':'pieces')+' in solo mode!');
+}
+function scoreShareIntent(count){
+ const text=scoreShareText(count);
+ const gameUrl='https://nikuneko.com/games/christmas-tower/'+tr('','?lang=en');
+ return 'https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(gameUrl);
+}
 async function shareScore(){
  if(mode!=='result'||party!==1)return;
- const run=shareSession,status=E('share-status'),field=E('share-text');
- const text=tr('🎄 にくねこ クリスマスタワー\nひとりモードで '+score+'個 のせたよ！','🎄 Nikuneko Christmas Tower\nI stacked '+score+' '+(score===1?'piece':'pieces')+' in solo mode!');
+ const run=shareSession,status=E('share-status'),field=E('share-text'),text=scoreShareText(score);
  const stillHere=()=>mode==='result'&&party===1&&run===shareSession;
  if(navigator.share)try{await navigator.share({text});return}catch(error){if(error?.name==='AbortError')return}
  if(!stillHere())return;
