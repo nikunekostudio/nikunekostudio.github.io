@@ -86,7 +86,7 @@ const items={
 let soloBest=0, menuDeck=0, menuScale=1;
 let selectedTray=null, drag=null, skipTrayClick=false;
 const lastTray=[null,null];
-const normal=['gift','gold','mint','oniku','neko','shi'];
+const boxes=['gift','gold','mint'],characters=['oniku','neko','shi'];
 const officialSprites=Object.fromEntries(Object.entries({oniku:'oniku',neko:'neko',shi:'shiitake',sumomo:'sumomo-sd'}).map(([kind,file])=>{const img=new Image();img.src='characters/'+file+'.webp';return [kind,img]}));
 const scenicImage=(src)=>{const img=new Image();img.src='art/'+src+'.svg';return img};
 const deckArt=scenicImage('platform');
@@ -139,7 +139,17 @@ function music(){
  musicStep=(musicStep+1)%48;
  nextBeat+=.32;
 }
-function pick(other){const i=drawIndex++;if(i===rareAt)return 'sumomo';const pool=normal.filter(kind=>kind!==other);return pool[Math.floor(Math.random()*pool.length)]}
+function pick(other){
+ const i=drawIndex++;
+ const box=Math.random()<1/3;
+ // Keep the rare guest for the next character slot if a box wins.
+ if(i===rareAt){
+  if(!box)return 'sumomo';
+  rareAt++;
+ }
+ const pool=(box?boxes:characters).filter(kind=>kind!==other);
+ return pool[Math.floor(Math.random()*pool.length)];
+}
 function refill(slot){
  const kind=pick(queue[1-slot]);
  queue[slot]=kind;
