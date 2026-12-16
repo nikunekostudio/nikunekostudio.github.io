@@ -417,8 +417,6 @@ function milestoneFor(count){
  if(count%100===0)return [5,tr('伝説のタワー','Legendary tower')];
  if(count%50===0)return [4,tr('星空に到達','Among the stars')];
  if(count===25)return [4,tr('メリークリスマス','Merry Christmas')];
- if(count===7)return [2,tr('ラッキーセブン','Lucky seven')];
- if(/^([1-9])\1+$/.test(String(count)))return [3,tr('ゾロ目','Matching digits')];
  if(count%20===0)return [3,tr('大記録','Amazing tower')];
  if(count%10===0)return [2,tr('お見事','Fantastic')];
  if(count%5===0||count===3)return [1,''];
