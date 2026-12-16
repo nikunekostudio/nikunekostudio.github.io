@@ -17,6 +17,24 @@ html[data-tower-play] .game{position:fixed;inset:0;min-height:0}
 </style><link rel="stylesheet" href="art/winter-theme.css?v=2">
 <link rel="canonical" href="https://nikuneko.com/games/christmas-tower/"><meta property="og:type" content="website"><meta property="og:url" content="https://nikuneko.com/games/christmas-tower/"><meta property="og:title" content="にくねこ クリスマスタワー"><meta property="og:description" content="おにくたちとプレゼントを積もう。1〜4人で遊べる無料ブラウザゲーム。"><meta property="og:image" content="https://nikuneko.com/assets/nikuneko-christmas-tower-cover-v2.jpg"><meta name="twitter:card" content="summary_large_image">
 <style>
+ #piece-tray{--thumb:clamp(60px,min(8vw,11dvh),88px);--label:clamp(12px,1.45vw,16px)}
+ #piece-tray .piece-card{
+  grid-template-columns:var(--thumb) auto;gap:12px;padding:10px 16px 10px 10px;
+  min-height:calc(var(--thumb) + 24px);font-size:calc(var(--label) + 2px);
+  border:2px solid #edc47b;border-radius:18px;background:linear-gradient(125deg,#294b53,#122736);
+  box-shadow:inset 0 1px #fff7d04d,0 4px #80552e,0 7px 16px #030c1899
+ }
+ #piece-tray .piece-card small{font-size:var(--label);color:#ffdb95;white-space:nowrap;margin-bottom:3px}
+ #piece-tray .piece-art{box-sizing:border-box;width:var(--thumb);height:var(--thumb);grid-template:100% / 100%;padding:3px;border-radius:12px;background:radial-gradient(#ffe6a637,#fff4cc0c)}
+ #piece-tray .piece-art img{min-width:0;min-height:0}
+ #piece-tray .piece-card:is(:focus-visible,[aria-pressed=true]):enabled{border-color:#fff5c4;background:linear-gradient(125deg,#48675b,#244552);box-shadow:0 0 0 3px #ffcd6966,0 0 22px #ffca6c60}
+ @media(hover:hover){#piece-tray .piece-card:hover:enabled{border-color:#fff5c4;filter:brightness(1.17)}}
+ @media(max-width:620px),(max-height:490px){
+  #piece-tray{--thumb:clamp(38px,13vw,54px);--label:clamp(10px,2.9vw,12px);gap:5px}
+  #piece-tray .piece-card{padding:5px 7px;gap:5px;border-radius:13px;min-height:calc(var(--thumb) + 14px)}
+ }
+ @media(max-height:490px){#piece-tray{--thumb:40px;--label:11px}}
+ @media(max-width:350px){#piece-tray{--thumb:37px;--label:10px}#piece-tray .piece-card{padding-inline:4px;gap:3px;font-size:11px}}
  #hud.record .tile:first-child{background:linear-gradient(130deg,#ffe8a9,#e7a745);border-color:#fff1bc;box-shadow:0 0 12px #ffa93666;white-space:nowrap}
  #hud.record #turnLabel,#hud.record #turn{color:#522806}
  #hud.record #turn{font-size:.94rem}
@@ -193,8 +211,8 @@ function renderTrays(){
    const p=items[kind];
    gift.setAttribute('class','gift-thumb art-preview');
    gift.style.backgroundImage='url(art/present-'+preview+'.svg)';
-   gift.style.width=(28*p.w/Math.max(p.w,p.h))+'px';
-   gift.style.height=(28*p.h/Math.max(p.w,p.h))+'px';
+   gift.style.width=(94*p.w/Math.max(p.w,p.h))+'%';
+   gift.style.height=(94*p.h/Math.max(p.w,p.h))+'%';
   }
   E('label'+i).textContent=items[kind].name;
   card.setAttribute('aria-label',(i?tr('右：','Right: '):tr('左：','Left: '))+items[kind].name);
