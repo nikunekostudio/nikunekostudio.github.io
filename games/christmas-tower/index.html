@@ -139,7 +139,7 @@ function music(){
  musicStep=(musicStep+1)%48;
  nextBeat+=.32;
 }
-function pick(other){const i=drawIndex++;if(i===rareAt)return 'sumomo';const pool=normal.filter(kind=>items[kind].name!==items[other]?.name);return pool[Math.floor(Math.random()*pool.length)]}
+function pick(other){const i=drawIndex++;if(i===rareAt)return 'sumomo';const pool=normal.filter(kind=>kind!==other);return pool[Math.floor(Math.random()*pool.length)]}
 function refill(slot){
  const kind=pick(queue[1-slot]);
  queue[slot]=kind;
