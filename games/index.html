@@ -16,8 +16,8 @@
     a:focus-visible{outline:2px solid #77eaff;outline-offset:4px}
     .page-header{position:relative;min-height:250px;padding:28px max(24px,calc((100vw - 1040px)/2))}
     .topbar{display:flex;align-items:start;justify-content:space-between;gap:20px}
-    .brand{display:inline-block;width:150px;height:76px;overflow:hidden;border-radius:6px;background:#fbfaf5}
-    .brand img{display:block;width:150px;height:150px;transform:translateY(-37px)}
+    .brand{display:block;position:relative;flex-shrink:0;width:150px;height:76px;overflow:hidden;border-radius:6px;background:#fbfaf5}
+    .brand img{display:block;width:140%;height:auto;max-width:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
     nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:clamp(10px,2vw,28px);font:600 13px/1.5 monospace;letter-spacing:.05em}
     nav a{text-decoration:none;padding:5px 0;border-bottom:3px solid transparent}
     nav a[aria-current="page"],nav a:hover{border-bottom-color:#ff79de}
@@ -83,7 +83,6 @@
       .page-header{min-height:245px;padding:18px 18px 30px}
       .topbar{display:block}
       .brand{width:125px;height:65px}
-      .brand img{width:125px;height:125px;transform:translateY(-30px)}
       nav{justify-content:flex-start;gap:8px 16px;margin-top:10px;font-size:11px}
       .page-title{margin-top:34px}
       main{padding:28px 20px 70px}
@@ -129,7 +128,6 @@
       .page-header{padding:10px 15px 14px}
       .topbar{display:flex;align-items:center;gap:8px}
       .brand{flex:0 0 66px;width:66px;height:36px}
-      .brand img{width:66px;height:66px;transform:translateY(-15px)}
       .topbar nav{margin:0;gap:0 9px;justify-content:flex-end;font-size:11px;letter-spacing:0}
       .topbar nav a{padding:5px 0}
       .page-title{margin-top:13px}
@@ -139,6 +137,7 @@
       .game-list{grid-template-columns:1fr;gap:13px}
       .game-card{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);grid-template-rows:none;align-items:start}
       .game-card .game-art{align-self:start;margin:10px 0 10px 10px;border-radius:5px;aspect-ratio:4/3}
+      #christmas-tower .game-art,#nikuneko-race .game-art{aspect-ratio:16/9;background:transparent}
       .game-card .game-info{padding:10px 11px 12px}
       .game-info .status{padding:2px 5px}
       .game-info h3{font-size:clamp(17px,5vw,22px)}
@@ -229,7 +228,7 @@
           <p class="status" data-catalog-en="Christmas · 1–4 players">クリスマス · 1〜4人</p>
           <h3 data-catalog-en="Nikuneko Christmas Tower">にくねこ クリスマスタワー</h3>
           <p data-catalog-en="Stack gifts and the Nikuneko crew without letting them fall off the platform.">おにくたちとプレゼントを積もう。台から落ちたら終了！</p>
-          <a class="button" data-tower-link href="christmas-tower/" data-catalog-en="Play in browser ↗">ゲームで遊ぶ ↗</a>
+          <a class="button" href="christmas-tower/" data-tower-link data-catalog-en="Play in browser ↗">ゲームで遊ぶ ↗</a>
         </div>
       </div>
     </article>

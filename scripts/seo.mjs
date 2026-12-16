@@ -94,6 +94,7 @@ function patch(file, next) {
   if(old===next) return '';
   return old===null?`*** Add File: ${file}\n${next.replace(/\n$/,'').split('\n').map(l=>'+'+l).join('\n')}\n`:`*** Update File: ${file}\n@@\n${old.replace(/\n$/,'').split('\n').map(l=>'-'+l).join('\n')}\n${next.replace(/\n$/,'').split('\n').map(l=>'+'+l).join('\n')}\n`;
 }
+const sitemapRoutes=[...pages.map(p=>p.path),hostedGame,'/games/christmas-tower/','/blog/sumomo-diary-06/'];
 const command=process.argv[2];
 if(command==='--patch') {
   const wanted=process.argv[3];
@@ -101,7 +102,7 @@ if(command==='--patch') {
   for(const p of pages) if(!wanted||wanted===fileFor(p.path)) changes+=patch(fileFor(p.path),render(p,read(fileFor(p.path))));
   process.stdout.write(changes?'*** Begin Patch\n'+changes+'*** End Patch\n':'');
 } else if(command==='--sitemap-patch') {
-  const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...pages.map(p=>p.path),hostedGame].map(route=>`  <url><loc>${origin+route}</loc></url>`).join('\n')+'\n</urlset>\n';
+  const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+sitemapRoutes.map(route=>`  <url><loc>${origin+route}</loc></url>`).join('\n')+'\n</urlset>\n';
   process.stdout.write('*** Begin Patch\n'+patch('sitemap.xml',sitemap)+patch('robots.txt',`User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`)+'*** End Patch\n');
 } else if(command==='--check') {
   const titles=new Set();
@@ -143,7 +144,7 @@ if(command==='--patch') {
     }
   }
   const sitemap=read('sitemap.xml');
-  const routes=[...pages.map(p=>origin+p.path),origin+hostedGame].sort();
+  const routes=sitemapRoutes.map(route=>origin+route).sort();
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]).sort(),routes,'sitemap URLs');
   assert.ok(!sitemap.includes('playtest'));
   assert.ok(read('404.html').includes('noindex'));
