@@ -412,12 +412,24 @@ function fallVoice(kind){
  src.start(t);src.stop(t+d);
 }
 function burst(x,y,count,col,now){if(reduced)return;for(let i=0;i<count;i++){const a=Math.random()*6.283, speed=34+Math.random()*108;dust.push({x,y,dx:Math.cos(a)*speed,dy:Math.sin(a)*speed+30,col:Math.random()>.37?col:'#ffecb3',at:now,life:350+Math.random()*620,r:2+Math.random()*4})}}
-function celebrate(count,now){
- const level=count===20?3:count===10?2:1;
- celebration={start:now,level};
- notice(tr(count+'個 達成！',count+' stacked!'),'#fff0a3',1600);
+function milestoneFor(count){
+ if(count<=0)return null;
+ if(count%100===0)return [5,tr('伝説のタワー','Legendary tower')];
+ if(count%50===0)return [4,tr('星空に到達','Among the stars')];
+ if(count===25)return [4,tr('メリークリスマス','Merry Christmas')];
+ if(count===7)return [2,tr('ラッキーセブン','Lucky seven')];
+ if(/^([1-9])\1+$/.test(String(count)))return [3,tr('ゾロ目','Matching digits')];
+ if(count%20===0)return [3,tr('大記録','Amazing tower')];
+ if(count%10===0)return [2,tr('お見事','Fantastic')];
+ if(count%5===0||count===3)return [1,''];
+ return null;
+}
+function celebrate(count,now,[level,label]){
+ celebration={start:now,level,count};
+ const message=tr(count+'個 達成！',count+' stacked!');
+ notice(label?label+'！ '+message:message,'#fff0a3',1600);
  if(sound&&aud){
-  const notes=[523,659,784,1047,1319,1568];
+  const notes=count===25?[659,659,659,659,659,659,784]:[523,659,784,1047,1319,1568,1760,2093];
   notes.slice(0,3+level).forEach((f,i)=>note(f,aud.currentTime+i*.095,.48,.135));
  }
 }
@@ -427,7 +439,14 @@ function drawCelebration(now){
  if(t>=1){celebration=null;return}
  ctx.save();
  ctx.globalAlpha=Math.min(1,(1-t)*3);
- const colors=['#fbd477','#ff94a7','#9ce3d4','#fff5cc'];
+ const colors=celebration.count===25?['#ff565c','#67e5a7','#ffffff','#ffda65']:
+  level>=4?['#ffe082','#fff5cc','#ffb647','#ffffff']:['#fbd477','#ff94a7','#9ce3d4','#fff5cc'];
+ if(level>=3){
+  for(const side of [.14,.86])for(let j=0;j<12;j++){
+   const angle=j*Math.PI/6,r=Math.min(width,height)*.13*(1-(1-t)**3);
+   star(width*side+r*Math.cos(angle),height*.28+r*Math.sin(angle)+40*t*t,3+j%4,colors[j%4]);
+  }
+ }
  for(let i=0;i<16+level*8;i++){
   const progress=t*(.9+(i%5)*.065);
   const x=(i%2?width:0)+(i%2?-1:1)*width*(.1+(i*17%23)/45)*progress;
@@ -443,8 +462,8 @@ function settle(now){
  const quarterTurn=Math.PI/2;
  const neat=Math.abs(b.angle-Math.round(b.angle/quarterTurn)*quarterTurn)<.055;
  streak=neat?streak+1:0;
- const milestone=score===5||score===10||score===20;
- if(milestone)celebrate(score,now);
+ const milestone=milestoneFor(score);
+ if(milestone)celebrate(score,now,milestone);
  else if(p.kind==='sumomo'){notice(tr('すももちゃん、着地！','Sumomo has landed!'),'#ffe3fe');cue('rare');burst(b.position.x,-b.position.y,36,'#f3b9f7',now)}
  else if(neat&&!grew){notice(streak>=3?tr(streak+'連続 ぴったり！',streak+' clean landings in a row!'):tr('ぴったり！','Nice landing!'),'#ffe09b');cue('nice');burst(b.position.x,-b.bounds.max.y,streak>=3?8:4,p.col,now)}
  if(party===1&&score>soloBest&&score>Number(read('nikunekoOpenTowerBest1',0)))save('nikunekoOpenTowerBest1',score);
