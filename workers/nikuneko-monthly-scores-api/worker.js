@@ -9,7 +9,7 @@ const previousMonth = () => {
   return now.toISOString().slice(0, 7);
 };
 
-const games = new Set(['tobe-oniku', 'hashire-oniku', 'orega-utta', 'shooting-star-oniku-2']);
+const games = new Set(['tobe-oniku', 'hashire-oniku', 'orega-utta', 'shooting-star-oniku-2', 'christmas-tower']);
 const allowed = new Set([
   'https://nikunekostudio.github.io',
   'https://nikuneko.pages.dev',
@@ -113,7 +113,7 @@ export default {
           score = excluded.score,
           updated_at = excluded.updated_at
         WHERE excluded.score > scores_v2.score
-          AND excluded.updated_at >= scores_v2.updated_at + 30000`)
+          AND (excluded.game = 'christmas-tower' OR excluded.updated_at >= scores_v2.updated_at + 30000)`)
         .bind(game, currentMonth(), playerId, name, score, Date.now()).run();
       return reply({ok: true, updated: result.meta.changes > 0}, 200, origin);
     }

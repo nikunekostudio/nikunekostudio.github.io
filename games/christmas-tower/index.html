@@ -16,7 +16,19 @@ html[data-tower-play] .game{position:fixed;inset:0;min-height:0}
 .language-link{display:inline-block;margin-top:5px;padding:6px 10px;color:#fff0c8;font-size:.85rem;text-underline-offset:3px}.language-link:focus-visible{outline:3px solid var(--mint)}
 </style><link rel="stylesheet" href="art/winter-theme.css?v=2">
 <link rel="canonical" href="https://nikuneko.com/games/christmas-tower/"><meta property="og:type" content="website"><meta property="og:url" content="https://nikuneko.com/games/christmas-tower/"><meta property="og:title" content="にくねこ クリスマスタワー"><meta property="og:description" content="おにくたちとプレゼントを積もう。1〜4人で遊べる無料ブラウザゲーム。"><meta property="og:image" content="https://nikuneko.com/assets/nikuneko-christmas-tower-cover-v2.jpg"><meta name="twitter:card" content="summary_large_image">
-</head><body>
+<style>
+ #rankBox{box-sizing:border-box;width:min(92vw,390px);max-height:92dvh;overflow:auto;touch-action:pan-y;background:#112638;color:#fff3d2;border:1px solid #dba761;border-radius:18px;padding:18px;text-align:center}
+ #rankBox::backdrop{background:#041323ce}
+ #rankBox h2{font-size:20px;margin:0 0 12px}
+ #rankBox input{width:55%;padding:10px;font:16px sans-serif;border-radius:8px;user-select:text}
+ #rankBox button{min-height:40px;padding:7px 12px;font-size:14px}
+ #rankBox button[aria-pressed=true]{background:#ffda94;color:#142335}
+ #rankBox ol{padding-left:32px;text-align:left}
+ #rankBox li{padding:5px;border-bottom:1px solid #ffffff26;overflow-wrap:anywhere}
+ #rankBox b{float:right;color:#ffdb91}
+ #rankBox p{font-size:14px;margin:8px 0}
+ #rankMenu{min-height:34px;padding:4px 10px;font-size:14px}
+ </style></head><body>
 <main class="game" aria-label="クリスマスタワー" data-en-label="Christmas Tower">
 <canvas id="board" aria-label="タワーの盤面" data-en-label="Stacking board"></canvas>
 <div class="hud" id="hud" hidden><div class="stats"><div class="tile"><small id="turnLabel" data-en="Player">プレイヤー</small><strong id="turn" data-en="Player 1">1人目</strong></div><div class="tile"><small id="remaining-label" data-en="Drops left">あと落とせる</small><strong id="left" data-en="3">3個</strong></div><div class="tile"><small data-en="Stacked">のせた数</small><strong id="points" data-en="0">0個</strong></div></div><button id="audio" aria-pressed="true" data-en="Sound on">音 ON</button></div>
@@ -27,11 +39,25 @@ html[data-tower-play] .game{position:fixed;inset:0;min-height:0}
 <div id="first-guide" hidden role="status"><span class="step" id="guide-step"></span><span id="guide-text"></span></div>
 <div id="notice" class="notice" aria-live="polite"></div>
 <div id="controls" class="controls" hidden><button id="lx" aria-label="左へ" data-en-label="Move left">◀</button><button id="rx" aria-label="右へ" data-en-label="Move right">▶</button><button id="drop" class="main-btn" data-en="Drop">落とす</button><button id="end" data-en="End turn">交代する</button></div>
-<section class="pane" id="menu"><div class="card"><h1 class="title-logo"><img id="title-art" src="art/title-ja.svg?v=2" width="680" height="242" alt="にくねこ クリスマスタワー"></h1><p class="rules-short" data-en="Drag and stack the pieces. If one falls off the platform, the game ends!">ピースを引っぱって積もう。台から落ちたら終了！</p><div class="counts" aria-label="プレイ人数" data-en-label="Number of players"><button data-n="1" aria-pressed="false" data-en="1 player">1人</button><button data-n="2" aria-pressed="true" data-en="2 players">2人</button><button data-n="3" aria-pressed="false" data-en="3 players">3人</button><button data-n="4" aria-pressed="false" data-en="4 players">4人</button></div><p class="sub" id="modeHint" data-en="Share one device. Up to 3 drops per turn.">1台で交代、1ターン3個まで。</p><button id="start" class="main-btn" data-en="Start game">パーティー開始</button><a class="language-link" id="language-link" href="?lang=en" lang="en" hreflang="en">English</a></div></section>
+<section class="pane" id="menu"><div class="card"><h1 class="title-logo"><img id="title-art" src="art/title-ja.svg?v=2" width="680" height="242" alt="にくねこ クリスマスタワー"></h1><p class="rules-short" data-en="Drag and stack the pieces. If one falls off the platform, the game ends!">ピースを引っぱって積もう。台から落ちたら終了！</p><div class="counts" aria-label="プレイ人数" data-en-label="Number of players"><button data-n="1" aria-pressed="false" data-en="1 player">1人</button><button data-n="2" aria-pressed="true" data-en="2 players">2人</button><button data-n="3" aria-pressed="false" data-en="3 players">3人</button><button data-n="4" aria-pressed="false" data-en="4 players">4人</button></div><p class="sub" id="modeHint" data-en="Share one device. Up to 3 drops per turn.">1台で交代、1ターン3個まで。</p><button id="start" class="main-btn" data-en="Start game">パーティー開始</button><button id="rankMenu" data-en="Solo leaderboard">ソロランキング</button><a class="language-link" id="language-link" href="?lang=en" lang="en" hreflang="en">English</a></div></section>
 <section class="pane center" id="handoff" hidden><div class="card"><p class="tag">NEXT PLAYER</p><h2 id="whosNext" data-en="Player 2’s turn">2人目の番</h2><p id="handoffText" data-en="Keep the stack going. Pass the device to the next player.">積んだタワーはそのまま。端末を渡してね。</p><button class="main-btn" id="ready" data-en="Ready">準備OK</button></div></section>
-<section class="pane center" id="results" hidden><div class="card"><p class="tag">PARTY RECORD</p><h2 id="resultTitle" tabindex="-1" data-en="The tower fell!">タワーがくずれた！</h2><p class="headline" id="total"></p><p class="sub" id="resultDetail"></p><p id="best"></p><div class="buttonrow"><button class="main-btn" id="again" data-en="Play again">もう一回</button><button id="players" data-en="Change players">人数を選び直す</button><a id="share-x" hidden data-en="Share on X" target="_blank" rel="noopener noreferrer">Xで共有</a><button id="share-score" hidden data-en="Share score">記録を共有</button></div><p id="share-status" role="status" hidden></p><textarea id="share-text" aria-label="共有する記録" data-en-label="Score to share" rows="3" readonly hidden></textarea></div></section>
+<section class="pane center" id="results" hidden><div class="card"><p class="tag">PARTY RECORD</p><h2 id="resultTitle" tabindex="-1" data-en="The tower fell!">タワーがくずれた！</h2><p class="headline" id="total"></p><p class="sub" id="resultDetail"></p><p id="best"></p><div class="buttonrow"><button class="main-btn" id="again" data-en="Play again">もう一回</button><button id="players" data-en="Change players">人数を選び直す</button><button id="rankEnd" hidden data-en="Solo leaderboard">ソロランキング</button><a id="share-x" hidden data-en="Share on X" target="_blank" rel="noopener noreferrer">Xで共有</a><button id="share-score" hidden data-en="Share score">記録を共有</button></div><p id="share-status" role="status" hidden></p><textarea id="share-text" aria-label="共有する記録" data-en-label="Score to share" rows="3" readonly hidden></textarea></div></section>
 </main>
-<script src="vendor/matter-0.20.0.min.js"></script>
+<dialog id="rankBox" aria-labelledby="rankTitle">
+ <h2 id="rankTitle" data-en="Solo · Top 10">ソロ上位10人</h2>
+ <form id="rankForm">
+ <p data-en="Your nickname and scores will be public. Future solo scores are sent automatically.">名前と記録を公開します。次回からソロ記録を自動送信します。</p>
+ <input id="rankName" required maxlength="16" placeholder="Nickname" aria-label="Nickname" autocomplete="off">
+ <button id="rankSend" data-en="Save score">記録を登録</button>
+ </form>
+ <button id="rankOff" data-en="Stop auto-submit">自動送信を停止</button>
+ <p id="rankNote" role="status"></p>
+ <button id="rankMonth" data-en="Monthly (JST)">今月（日本時間）</button>
+ <button id="rankAll" data-en="All time">歴代</button>
+ <ol id="rankList"></ol>
+ <button id="rankClose" data-en="Close">閉じる</button>
+ </dialog>
+ <script src="vendor/matter-0.20.0.min.js"></script>
 <script>
 (() => {
 'use strict';
@@ -165,12 +191,12 @@ function initPhysics(){
   if(!fall)return;
   for(const pair of event.pairs)if(pair.bodyA===fall.p.body||pair.bodyB===fall.p.body){
    const b=fall.p.body;
-   if(!fall.touched){const at=performance.now();fall.touched=true;fall.wakePending=true;softPulse(fall.p,at,'land');cue('land');burst(b.position.x,-b.bounds.max.y,4,fall.p.col,at)}
+   if(!fall.touched){const at=performance.now();fall.touched=true;fall.wakePending=true;softPulse(fall.p,at,'land');hit(pair,fall.p,at)}
    break;
   }
  });
 }
-function setup(n){
+function setup(n){impact=null;
  audioStart();
  soloBest=Number(read('nikunekoOpenTowerBest1',0))||0;
  E('remaining-label').textContent=n===1?tr('ベスト','Best'):tr('あと落とせる','Drops left');
@@ -322,6 +348,59 @@ function drawBody(p,now){
  const b=p.body,pose=softPose(p,now);
  drawObj({...p,fromBody:true,x:b.position.x,y:-b.position.y-p.h/2},0,0,b.angle,1,pose);
 }
+
+// Brief impact in world coordinates. No extra forces on the stack.
+let impact=null;
+function hit(pair,p,at){
+ const a=pair.bodyA.velocity,b=pair.bodyB.velocity,n=pair.collision.normal;
+ const power=Math.min(1,Math.abs((a.x-b.x)*n.x+(a.y-b.y)*n.y)/9);
+ const c=pair.collision,points=c.supports.slice(0,c.supportCount||1).filter(Boolean);
+ const x=points.length?points.reduce((v,q)=>v+q.x,0)/points.length:p.body.position.x;
+ const y=points.length?points.reduce((v,q)=>v+q.y,0)/points.length:p.body.bounds.max.y;
+ if(!reduced)impact={x,y,at,power,col:p.col};
+ burst(x,-y,4+Math.round(9*power),p.col,at);
+ cue('land');
+ if(aud&&power>.45)note(114,aud.currentTime,.18,.16*power,'sine',-60);
+}
+function drawImpact(now){
+ if(!impact)return;
+ const {x,y,at,power,col}=impact,t=Math.max(0,(now-at)/310);
+ if(t>=1){impact=null;return}
+ const r=6+(18+21*power)*(1-(1-t)**3);
+ ctx.save();ctx.translate(x,y);ctx.globalAlpha=(1-t)**1.5;
+ ctx.lineWidth=1+2*power;ctx.strokeStyle='#fff2c4';ctx.lineCap='round';
+ ctx.beginPath();ctx.ellipse(0,0,r,r*.45,0,0,Math.PI*2);ctx.stroke();
+ for(let i=0;i<8;i++){
+  ctx.rotate(Math.PI/4);ctx.strokeStyle=i%2?col:'#ffe699';
+  ctx.beginPath();ctx.moveTo(r,0);ctx.lineTo(r+(1-t)*(6+power*12),0);ctx.stroke();
+ }
+ ctx.restore();
+}
+// Voiced source through moving vowel resonances, ending in a nasal hum.
+function fallVoice(kind){
+ const cat=kind==='neko';
+ if(!sound||!aud||aud.state!=='running')return;
+ const t=aud.currentTime,d=cat?.78:.81;
+ const src=aud.createOscillator(),env=aud.createGain();
+ src.type='sawtooth';
+ const pitch=cat?[430,735,595,315,255]:[420,495,385,298,246];
+ const times=[0,.16,.46,.8,1];
+ function curve(param,values){
+  values.forEach((v,i)=>i?param.linearRampToValueAtTime(v,t+times[i]*d):param.setValueAtTime(v,t));
+ }
+ curve(src.frequency,pitch);
+ curve(env.gain,[0,.44,.37,.23,0]);env.connect(gain);
+ const bands=cat?[[290,730,920,340,275],[2600,2100,1480,1250,1100],[3400,3100,2950,2600,2450]]:
+ [[930,970,890,320,265],[1630,1590,1490,1210,1050],[3100,3050,2950,2600,2400]];
+ bands.forEach((band,i)=>{
+  const filter=aud.createBiquadFilter(),vol=aud.createGain();
+  filter.type='bandpass';filter.Q.value=[2,4,6][i];
+  curve(filter.frequency,band);
+  curve(vol.gain,i===0?[1,1,1,1,1]:i===1?[.7,.72,.65,.05,0]:[.33,.3,.25,0,0]);
+  src.connect(filter);filter.connect(vol);vol.connect(env);
+ });
+ src.start(t);src.stop(t+d);
+}
 function burst(x,y,count,col,now){if(reduced)return;for(let i=0;i<count;i++){const a=Math.random()*6.283, speed=34+Math.random()*108;dust.push({x,y,dx:Math.cos(a)*speed,dy:Math.sin(a)*speed+30,col:Math.random()>.37?col:'#ffecb3',at:now,life:350+Math.random()*620,r:2+Math.random()*4})}}
 function celebrate(count,now){
  const level=count===20?3:count===10?2:1;
@@ -364,12 +443,87 @@ function settle(now){
  hud();
 }
 function lose(p,now){
- fall=null;acc=0;mode='lost';celebration=null;cue('crash');
- notice(tr('台の横に落ちた！','A piece fell off!'),'#ffb5bd',1100);
+ fall=null;acc=0;mode='lost';celebration=null;
+ const cry=p.kind==='neko'?tr('にゃーん','Meooow!'):p.kind==='sumomo'?tr('あーん','Awww!'):'';
+ if(cry)fallVoice(p.kind);else cue('crash');
+ notice(cry||tr('台の横に落ちた！','A piece fell off!'),cry?'#ffe4ad':'#ffb5bd',1300);
  edgeFx={left:p.body.position.x<DECK.left,start:now};mergeFx=null;hud();
  setTimeout(()=>{if(mode==='lost')result()},reduced?850:1550);
 }
-function result(){mode='result';E('results').hidden=false;E('controls').hidden=true;E('hud').hidden=true;notice('');E('resultTitle').textContent=tr('台の横に落ちた！','A piece fell off!');E('total').textContent=tr(score+'個 のせた！',score+' stacked!');E('resultDetail').textContent=party===1?tr('1人で挑戦','Solo challenge'):tr((player+1)+'人目で落下。'+party+'人のチーム記録','The piece fell on Player '+(player+1)+'’s turn. '+party+'-player team score.');const key='nikunekoOpenTowerBest'+party,old=party===1?soloBest:+read(key,0)||0,best=Math.max(score,old);save(key,Math.max(best,+read(key,0)||0));E('best').textContent=(score>old?tr('新記録！　','New record! '):'')+tr('ベスト '+best+'個','Best: '+best);const x=E('share-x');x.hidden=party!==1;E('results').querySelector('.tag').textContent=party===1?'SOLO RECORD':'PARTY RECORD';if(party===1)x.href=scoreShareIntent(score);else x.removeAttribute('href');E('share-score').hidden=party!==1;E('share-status').hidden=true;E('share-text').hidden=true;shareSession++;E('resultTitle').focus({preventScroll:true})}
+const towerApi='https://nikuneko-monthly-scores-api.nikunekokikaku.workers.dev/scores';
+let rankPlayer=read('towerRankId',''),nickname=read('towerRankName',''),rankPeriod='current',rankRequest=0,rankRun=0;
+async function showScores(period){
+ rankPeriod=period;
+ const seq=++rankRequest,list=E('rankList');
+ E('rankMonth').setAttribute('aria-pressed',period==='current');
+ E('rankAll').setAttribute('aria-pressed',period==='all');
+ list.textContent=tr('読み込み中…','Loading…');
+ try{
+  const res=await fetch(towerApi+'?game=christmas-tower&period='+period,{signal:AbortSignal.timeout(9000)});
+  if(!res.ok)throw Error();
+  const data=await res.json();
+  if(seq!==rankRequest)return;
+  list.textContent=data.entries.length?'':tr('まだ記録がありません','No scores yet');
+  for(const row of data.entries){
+   const li=document.createElement('li'),n=document.createElement('b');
+   n.textContent=row.score;li.append(n,document.createTextNode(row.name));list.append(li);
+  }
+ }catch{if(seq===rankRequest)list.textContent=tr('取得失敗。期間を押して再試行','Tap a period to retry');}
+}
+function rankControls(){
+ E('rankOff').hidden=!nickname;
+ E('rankForm').hidden=mode!=='result'||party!==1||!score||!!nickname&&!E('rankSend').dataset.retry;
+}
+async function postSolo(name){
+ const run=rankRun;
+ if(mode!=='result'||party!==1||!score||!name||E('rankSend').disabled)return;
+ E('rankSend').disabled=true;
+ E('rankNote').textContent=tr('送信中…','Saving…');
+ try{
+  if(!rankPlayer){rankPlayer=crypto.randomUUID();save('towerRankId',rankPlayer)}
+  const res=await fetch(towerApi,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({game:'christmas-tower',name,playerId:rankPlayer,score}),signal:AbortSignal.timeout(9000)});
+  if(!res.ok)throw Error();
+  const data=await res.json();
+  if(run!==rankRun)return;
+  nickname=name;save('towerRankName',name);
+  E('rankEnd').textContent=tr('ソロランキング','Solo leaderboard');
+  delete E('rankSend').dataset.retry;
+  E('rankNote').textContent=name+tr(data.updated?'・月間ベストを保存しました':'・月間ベストを維持',data.updated?' · Monthly best saved':' · Monthly best unchanged');
+  if(E('rankBox').open)showScores(rankPeriod);
+ }catch{
+  if(run!==rankRun)return;
+  E('rankSend').dataset.retry='1';
+  E('rankNote').textContent=tr('送信失敗。再登録できます','Save failed. Try again.');
+  E('rankEnd').textContent=tr('記録を再送','Retry score');
+ }finally{if(run===rankRun){E('rankSend').disabled=false;rankControls()}}
+}
+E('rankName').placeholder=tr('ニックネーム（16文字以内）','Nickname (max 16)');
+E('rankName').setAttribute('aria-label',E('rankName').placeholder);
+E('rankForm').onsubmit=e=>{
+ e.preventDefault();
+ const name=E('rankName').value.trim();
+ if(!name){E('rankNote').textContent=tr('ニックネームを入力してください','Enter a nickname');return}
+ postSolo(name);
+};
+E('rankMenu').onclick=E('rankEnd').onclick=()=>{
+ rankControls();E('rankName').value=nickname;
+ if(mode==='menu')E('rankNote').textContent=nickname||tr('ソロ終了後に登録できます','Finish a solo run to enter');
+ E('rankBox').showModal();showScores('current');
+};
+E('rankClose').onclick=()=>E('rankBox').close();
+E('rankMonth').onclick=()=>showScores('current');
+E('rankAll').onclick=()=>showScores('all');
+E('rankOff').onclick=()=>{
+ rankRun++;nickname='';save('towerRankName','');E('rankSend').disabled=false;
+ E('rankNote').textContent=tr('自動送信を停止しました','Auto-submit off');rankControls();
+};
+function result(){mode='result';
+ rankRun++;E('rankSend').disabled=false;delete E('rankSend').dataset.retry;
+ E('rankEnd').hidden=party!==1;
+ E('rankEnd').textContent=!nickname&&score?tr('ランキングに登録','Submit score'):tr('ソロランキング','Solo leaderboard');
+ E('rankNote').textContent='';
+ if(party===1&&score&&nickname)postSolo(nickname);
+ E('results').hidden=false;E('controls').hidden=true;E('hud').hidden=true;notice('');E('resultTitle').textContent=tr('台の横に落ちた！','A piece fell off!');E('total').textContent=tr(score+'個 のせた！',score+' stacked!');E('resultDetail').textContent=party===1?tr('1人で挑戦','Solo challenge'):tr((player+1)+'人目で落下。'+party+'人のチーム記録','The piece fell on Player '+(player+1)+'’s turn. '+party+'-player team score.');const key='nikunekoOpenTowerBest'+party,old=party===1?soloBest:+read(key,0)||0,best=Math.max(score,old);save(key,Math.max(best,+read(key,0)||0));E('best').textContent=(score>old?tr('新記録！　','New record! '):'')+tr('ベスト '+best+'個','Best: '+best);const x=E('share-x');x.hidden=party!==1;E('results').querySelector('.tag').textContent=party===1?'SOLO RECORD':'PARTY RECORD';if(party===1)x.href=scoreShareIntent(score);else x.removeAttribute('href');E('share-score').hidden=party!==1;E('share-status').hidden=true;E('share-text').hidden=true;shareSession++;E('resultTitle').focus({preventScroll:true})}
 let shareSession=0;
 function scoreShareText(count){
  return tr('🎄 にくねこ クリスマスタワー\nひとりモードで '+count+'個積んだよ！','🎄 Nikuneko Christmas Tower\nI stacked '+count+' '+(count===1?'piece':'pieces')+' in solo mode!');
@@ -509,7 +663,7 @@ else{
  }
 }
 if(!home)drawMerge(now);
-for(let i=dust.length-1;i>=0;i--){const p=dust[i],t=(now-p.at)/p.life;if(t>=1){dust.splice(i,1);continue}ctx.globalAlpha=(1-t)*.94;star(p.x+p.dx*t,-p.y-p.dy*t+67*t*t,p.r,p.col);ctx.globalAlpha=1}
+drawImpact(now);for(let i=dust.length-1;i>=0;i--){const p=dust[i],t=(now-p.at)/p.life;if(t>=1){dust.splice(i,1);continue}ctx.globalAlpha=(1-t)*.94;star(p.x+p.dx*t,-p.y-p.dy*t+67*t*t,p.r,p.col);ctx.globalAlpha=1}
 ctx.restore();drawCelebration(now);if(mode==='lost')drawEdgeSignal(now);requestAnimationFrame(frame)}
 function pointer(e){const b=cvs.getBoundingClientRect();move((e.clientX-b.left-X)/S)}
 function startDrag(e,slot){

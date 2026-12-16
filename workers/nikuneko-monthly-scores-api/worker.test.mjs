@@ -105,3 +105,20 @@ test('deduplication happens before TOP 10 and equal scores keep earlier-record o
     assert.equal(other.entries.length,2);
   }finally{sqlite.close();}
 });
+test('Christmas Tower: itch solo personal best, fast retry and all time',async()=>{
+ const {sqlite,env}=database();
+ try{
+  const game='christmas-tower';
+  for(const [score,updated] of [[3,true],[6,true],[4,false]]){
+   const req=request('',{game,name:'Snow',playerId:'test',score});
+   req.headers.set('Origin','https://html-classic.itch.zone');
+   const res=await worker.fetch(req,env);
+   assert.equal(res.headers.get('Access-Control-Allow-Origin'),'https://html-classic.itch.zone');
+   assert.equal((await res.json()).updated,updated);
+  }
+  for(const period of ['current','all']){
+   const res=await worker.fetch(request('?game='+game+'&period='+period),env);
+   assert.deepEqual((await res.json()).entries,[{name:'Snow',score:6}]);
+  }
+ }finally{sqlite.close()}
+});
