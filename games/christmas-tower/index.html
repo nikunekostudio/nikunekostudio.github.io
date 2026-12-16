@@ -14,12 +14,12 @@ html[data-tower-play],html[data-tower-play] body{overflow:hidden;overscroll-beha
 html[data-tower-play] .game{position:fixed;inset:0;min-height:0}
 .piece-card,#board{-webkit-touch-callout:none}
 .language-link{display:inline-block;margin-top:5px;padding:6px 10px;color:#fff0c8;font-size:.85rem;text-underline-offset:3px}.language-link:focus-visible{outline:3px solid var(--mint)}
-</style><link rel="stylesheet" href="art/winter-theme.css">
+</style><link rel="stylesheet" href="art/winter-theme.css?v=2">
 <link rel="canonical" href="https://nikuneko.com/games/christmas-tower/"><meta property="og:type" content="website"><meta property="og:url" content="https://nikuneko.com/games/christmas-tower/"><meta property="og:title" content="にくねこ クリスマスタワー"><meta property="og:description" content="おにくたちとプレゼントを積もう。1〜4人で遊べる無料ブラウザゲーム。"><meta property="og:image" content="https://nikuneko.com/assets/nikuneko-christmas-tower-cover.webp"><meta name="twitter:card" content="summary_large_image">
 </head><body>
 <main class="game" aria-label="クリスマスタワー" data-en-label="Christmas Tower">
 <canvas id="board" aria-label="タワーの盤面" data-en-label="Stacking board"></canvas>
-<div class="hud" id="hud" hidden><div class="stats"><div class="tile"><small id="turnLabel" data-en="Player">プレイヤー</small><strong id="turn" data-en="Player 1">1人目</strong></div><div class="tile"><small data-en="Drops left">あと落とせる</small><strong id="left" data-en="3">3個</strong></div><div class="tile"><small data-en="Stacked">のせた数</small><strong id="points" data-en="0">0個</strong></div></div><button id="audio" aria-pressed="true" data-en="Sound on">音 ON</button></div>
+<div class="hud" id="hud" hidden><div class="stats"><div class="tile"><small id="turnLabel" data-en="Player">プレイヤー</small><strong id="turn" data-en="Player 1">1人目</strong></div><div class="tile"><small id="remaining-label" data-en="Drops left">あと落とせる</small><strong id="left" data-en="3">3個</strong></div><div class="tile"><small data-en="Stacked">のせた数</small><strong id="points" data-en="0">0個</strong></div></div><button id="audio" aria-pressed="true" data-en="Sound on">音 ON</button></div>
 <div id="piece-tray" hidden aria-label="落とすピースの候補" data-en-label="Pieces to drop">
 <button class="piece-card" id="tray0" aria-pressed="true"><span class="piece-art"><img id="thumb0" alt="" draggable="false" hidden><span class="gift-thumb" id="gift0" hidden></span></span><span><small data-en="Drag from here">左から引っ張る</small><strong id="label0"></strong></span></button>
 <button class="piece-card" id="tray1" aria-pressed="false"><span class="piece-art"><img id="thumb1" alt="" draggable="false" hidden><span class="gift-thumb" id="gift1" hidden></span></span><span><small data-en="Drag from here">右から引っ張る</small><strong id="label1"></strong></span></button>
@@ -27,7 +27,7 @@ html[data-tower-play] .game{position:fixed;inset:0;min-height:0}
 <div id="first-guide" hidden role="status"><span class="step" id="guide-step"></span><span id="guide-text"></span></div>
 <div id="notice" class="notice" aria-live="polite"></div>
 <div id="controls" class="controls" hidden><button id="lx" aria-label="左へ" data-en-label="Move left">◀</button><button id="rx" aria-label="右へ" data-en-label="Move right">▶</button><button id="drop" class="main-btn" data-en="Drop">落とす</button><button id="end" data-en="End turn">交代する</button></div>
-<section class="pane" id="menu"><div class="card"><h1 class="title-logo"><img id="title-art" src="art/title-ja.svg" width="680" height="242" alt="にくねこ クリスマスタワー"></h1><p class="rules-short" data-en="Drag and stack the pieces. If one falls off the platform, the game ends!">ピースを引っぱって積もう。台から落ちたら終了！</p><div class="counts" aria-label="プレイ人数" data-en-label="Number of players"><button data-n="1" aria-pressed="false" data-en="1 player">1人</button><button data-n="2" aria-pressed="true" data-en="2 players">2人</button><button data-n="3" aria-pressed="false" data-en="3 players">3人</button><button data-n="4" aria-pressed="false" data-en="4 players">4人</button></div><p class="sub" id="modeHint" data-en="Share one device. Up to 3 drops per turn.">1台で交代、1ターン3個まで。</p><button id="start" class="main-btn" data-en="Start game">パーティー開始</button><a class="language-link" id="language-link" href="?lang=en" lang="en" hreflang="en">English</a></div></section>
+<section class="pane" id="menu"><div class="card"><h1 class="title-logo"><img id="title-art" src="art/title-ja.svg?v=2" width="680" height="242" alt="にくねこ クリスマスタワー"></h1><p class="rules-short" data-en="Drag and stack the pieces. If one falls off the platform, the game ends!">ピースを引っぱって積もう。台から落ちたら終了！</p><div class="counts" aria-label="プレイ人数" data-en-label="Number of players"><button data-n="1" aria-pressed="false" data-en="1 player">1人</button><button data-n="2" aria-pressed="true" data-en="2 players">2人</button><button data-n="3" aria-pressed="false" data-en="3 players">3人</button><button data-n="4" aria-pressed="false" data-en="4 players">4人</button></div><p class="sub" id="modeHint" data-en="Share one device. Up to 3 drops per turn.">1台で交代、1ターン3個まで。</p><button id="start" class="main-btn" data-en="Start game">パーティー開始</button><a class="language-link" id="language-link" href="?lang=en" lang="en" hreflang="en">English</a></div></section>
 <section class="pane center" id="handoff" hidden><div class="card"><p class="tag">NEXT PLAYER</p><h2 id="whosNext" data-en="Player 2’s turn">2人目の番</h2><p id="handoffText" data-en="Keep the stack going. Pass the device to the next player.">積んだタワーはそのまま。端末を渡してね。</p><button class="main-btn" id="ready" data-en="Ready">準備OK</button></div></section>
 <section class="pane center" id="results" hidden><div class="card"><p class="tag">PARTY RECORD</p><h2 id="resultTitle" tabindex="-1" data-en="The tower fell!">タワーがくずれた！</h2><p class="headline" id="total"></p><p class="sub" id="resultDetail"></p><p id="best"></p><div class="buttonrow"><button class="main-btn" id="again" data-en="Play again">もう一回</button><button id="players" data-en="Change players">人数を選び直す</button><a id="share-x" hidden data-en="Share on X" target="_blank" rel="noopener noreferrer">Xで共有</a><button id="share-score" hidden data-en="Share score">記録を共有</button></div><p id="share-status" role="status" hidden></p><textarea id="share-text" aria-label="共有する記録" data-en-label="Score to share" rows="3" readonly hidden></textarea></div></section>
 </main>
@@ -53,10 +53,11 @@ const items={
  gold:{name:tr('プレゼント','Present'),w:56,h:53,m:1.2,col:'#eeb55a'},
  mint:{name:tr('プレゼント','Present'),w:49,h:54,m:.95,col:'#71c2a6',hull:[[0,0],[1,.06],[.69,1],[.24,1]]},
  oniku:{name:tr('おにく','Oniku'),w:68,h:46,m:1.35,col:'#f595a0'},
- neko:{name:tr('ねこ','Neko'),w:54,h:52,m:1.08,col:'#f1b97c'},
- shi:{name:tr('しいたけ','Shiitake'),w:74,h:40,m:1.05,col:'#b4826b'},
- sumomo:{name:tr('すももちゃん','Sumomo'),w:84,h:66,m:1.20,col:'#d8a0e2'}
+ neko:{name:tr('ねこ','Neko'),w:60,h:37,m:1.08,col:'#f1b97c'},
+ shi:{name:tr('しいたけ','Shiitake'),w:48,h:48,m:1.05,col:'#b4826b'},
+ sumomo:{name:tr('すももちゃん','Sumomo'),w:48,h:66,m:1.20,col:'#d8a0e2'}
 };
+let soloBest=0, menuDeck=0, menuScale=1;
 let selectedTray=null, drag=null, skipTrayClick=false;
 const lastTray=[null,null];
 const normal=['gift','gold','mint','oniku','neko','shi'];
@@ -87,7 +88,7 @@ function note(f,t,len,v,type='sine',slide=0){if(!aud||!sound||aud.state!=='runni
 function cue(k){if(!aud)return;const t=aud.currentTime;if(k==='drop')note(340,t,.13,.11,'sine',-105);if(k==='land'){note(150,t,.11,.19,'triangle',-55);note(470,t+.035,.13,.10)}if(k==='puff'){note(390,t,.19,.17,'sine',190);note(785,t+.066,.23,.12);return}if(k==='nice'||k==='rare'){const ns=k==='rare'?[523,659,784,1047]:[660+50*(streak%4),990+75*(streak%4)];ns.forEach((f,i)=>note(f,t+.055*i,.32,.19,'triangle'))}if(k==='crash'){[170,133,101,67].forEach((f,i)=>note(f,t+i*.078,.24,.2,'triangle',-24))}}
 function pick(other){const i=drawIndex++;if(i===rareAt)return 'sumomo';const pool=normal.filter(kind=>items[kind].name!==items[other]?.name);return pool[Math.floor(Math.random()*pool.length)]}
 function fill(){while(queue.length<2)queue.push(pick(queue[0]))}
-function selectTray(i){if(mode!=='play'||fall||!queue[i])return;selectedTray=i;hud()}
+function selectTray(i){if(mode!=='play'||fall||!queue[i])return;selectedTray=i;move(aim);hud()}
 function renderGuide(){
  const phase=guideSeen||mode!=='play'||fall?'':drag?.moved?'drop':selectedTray!==null?'button':'pick';
  if(phase===guidePhase)return;
@@ -137,13 +138,22 @@ function initPhysics(){
   }
  });
 }
-function setup(n){party=n;player=0;left=3;round=1;score=drawIndex=streak=0;rareAt=5+Math.floor(Math.random()*5);stack=[];queue=['gold'];selectedTray=null;drag=null;skipTrayClick=false;aim=210;fall=null;dust=[];edgeFx=mergeFx=null;camera=0;acc=0;initPhysics();fill();mode='play';E('menu').hidden=true;E('results').hidden=true;E('handoff').hidden=true;E('hud').hidden=false;E('controls').hidden=false;E('end').hidden=party===1;notice('');hud();E('tray0').focus({preventScroll:true})}
-function hud(){E('turnLabel').textContent=party===1?tr('ひとりで挑戦','Solo challenge'):tr(round+' 周目','Round '+round);E('turn').textContent=party===1?tr('ソロ','Solo'):tr((player+1)+'人目','Player '+(player+1));E('turn').style.color=playerColors[player];E('left').textContent=pieceCount(left);E('points').textContent=pieceCount(score);renderTrays();const btn=mode!=='play'||!!fall||!left;E('drop').disabled=E('lx').disabled=E('rx').disabled=btn||selectedTray===null;E('end').disabled=btn||left===3}
-function choose(n){selected=n;document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)));E('modeHint').hidden=n===1;E('modeHint').textContent=tr('1台で交代、1ターン3個まで。','Share one device. Up to 3 drops per turn.')}
+function setup(n){
+ soloBest=Number(read('nikunekoOpenTowerBest1',0))||0;
+ E('remaining-label').textContent=n===1?tr('ベスト','Best'):tr('あと落とせる','Drops left');
+ party=n;player=0;left=3;round=1;score=drawIndex=streak=0;rareAt=5+Math.floor(Math.random()*5);stack=[];queue=['gold'];selectedTray=null;drag=null;skipTrayClick=false;aim=210;fall=null;dust=[];edgeFx=mergeFx=null;camera=0;acc=0;initPhysics();fill();mode='play';E('menu').hidden=true;E('results').hidden=true;E('handoff').hidden=true;E('hud').hidden=false;E('controls').hidden=false;E('end').hidden=party===1;notice('');hud();E('tray0').focus({preventScroll:true})}
+function hud(){E('turnLabel').textContent=party===1?tr('ひとりで挑戦','Solo challenge'):tr(round+' 周目','Round '+round);E('turn').textContent=party===1?tr('ソロ','Solo'):tr((player+1)+'人目','Player '+(player+1));E('turn').style.color=playerColors[player];E('left').textContent=pieceCount(party===1?Math.max(score,soloBest):left);E('points').textContent=pieceCount(score);renderTrays();const btn=mode!=='play'||!!fall||!left;E('drop').disabled=E('lx').disabled=E('rx').disabled=btn||selectedTray===null;E('end').disabled=btn||left===3}
+function choose(n){selected=n;document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)));E('start').textContent=n===1?tr('ひとりで開始','Start solo'):tr('パーティー開始','Start game');
+ E('modeHint').textContent=n===1?tr('同じキャラを重ねると合体！','Stack matching regular characters to merge!'):tr('1台で交代、1ターン3個まで。','Share one device. Up to 3 drops per turn.')}
 function clamp(v,a,b){return Math.max(a,Math.min(v,b))}
-function move(v){if(mode==='play'&&!fall)aim=clamp(v,22,398)}
+function move(v){
+ if(mode!=='play'||fall)return;
+ const kind=queue[drag?.moved?drag.slot:selectedTray];
+ const margin=kind?items[kind].w/2:22;
+ aim=clamp(v,margin,420-margin);
+}
 function notice(s,col='#ffe4a4',duration=950){E('notice').textContent=s;E('notice').style.color=col;statusUntil=performance.now()+duration}
-function nextPlayer(){if(mode!=='play'||fall||left===3)return;notice('');if(party===1){left=3;round++;hud();return}player=(player+1)%party;if(player===0)round++;mode='handoff';left=3;E('whosNext').textContent=tr((player+1)+'人目の番','Player '+(player+1)+'’s turn');E('whosNext').style.color=playerColors[player];E('handoffText').textContent=tr('ここまで '+score+' 個。端末を渡してね。',score+' stacked so far. Pass the device!');E('handoff').hidden=false;E('controls').hidden=true;hud();E('ready').focus({preventScroll:true})}
+function nextPlayer(){if(mode!=='play'||fall||left===3||drag)return;notice('');if(party===1){left=3;round++;hud();return}selectedTray=null;player=(player+1)%party;if(player===0)round++;mode='handoff';left=3;E('whosNext').textContent=tr((player+1)+'人目の番','Player '+(player+1)+'’s turn');E('whosNext').style.color=playerColors[player];E('handoffText').textContent=tr('ここまで '+score+' 個。端末を渡してね。',score+' stacked so far. Pass the device!');E('handoff').hidden=false;E('controls').hidden=true;hud();E('ready').focus({preventScroll:true})}
 function ready(){if(mode!=='handoff')return;mode='play';E('handoff').hidden=true;E('controls').hidden=false;hud();E('tray0').focus({preventScroll:true})}
 function launchBottom(){return stack.reduce((y,p)=>Math.max(y,-p.body.bounds.min.y),0)+92}
 function roofUnder(p,blocks=stack){
@@ -162,10 +172,10 @@ function roofUnder(p,blocks=stack){
  }
  return relief;
 }
-function letGo(slot=selectedTray,releaseBottom){
- if(mode!=='play'||fall||!left||!queue[slot])return;
+function letGo(slot=selectedTray){
+ if(mode!=='play'||fall||drag||!left||!queue[slot])return;
  audioStart();
- const kind=queue[slot],p=obj(kind,aim),from=Number.isFinite(releaseBottom)?releaseBottom:launchBottom();
+ const kind=queue[slot],p=obj(kind,aim),from=launchBottom();
  queue[slot]=pick(queue[1-slot]);selectedTray=null;
  left--;acc=0;
  const props={friction:officialSprites[kind] ? .40 : .32,frictionStatic:.59,frictionAir:.008,restitution:kind==='neko'?.25:.19,sleepThreshold:33,slop:.023};
@@ -287,10 +297,12 @@ function settle(now){
  if(!fall)return;
  const p=fall.p,b=p.body,grew=fall.grew;fall=null;acc=0;
  score++; // A successfully absorbed drop counts as one placed piece.
- const neat=Math.abs(b.angle%(Math.PI/2))<.055;
+ const quarterTurn=Math.PI/2;
+ const neat=Math.abs(b.angle-Math.round(b.angle/quarterTurn)*quarterTurn)<.055;
  streak=neat?streak+1:0;
  if(p.kind==='sumomo'){notice(tr('すももちゃん、着地！','Sumomo has landed!'),'#ffe3fe');cue('rare');burst(b.position.x,-b.position.y,36,'#f3b9f7',now)}
  else if(neat&&!grew){notice(streak>=3?tr(streak+'連続 ぴったり！',streak+' clean landings in a row!'):tr('ぴったり！','Nice landing!'),'#ffe09b');cue('nice');burst(b.position.x,-b.bounds.max.y,streak>=3?8:4,p.col,now)}
+ if(party===1&&score>soloBest&&score>Number(read('nikunekoOpenTowerBest1',0)))save('nikunekoOpenTowerBest1',score);
  if(!left&&party===1){left=3;round++}
  else if(!left){mode='hold';setTimeout(()=>{if(mode==='hold'){mode='play';nextPlayer()}},550)}
  hud();
@@ -301,34 +313,46 @@ function lose(p,now){
  edgeFx={left:p.body.position.x<DECK.left,start:now};mergeFx=null;hud();
  setTimeout(()=>{if(mode==='lost')result()},850);
 }
-function result(){mode='result';E('results').hidden=false;E('controls').hidden=true;E('hud').hidden=true;notice('');E('resultTitle').textContent=tr('台の横に落ちた！','A piece fell off!');E('total').textContent=tr(score+'個 のせた！',score+' stacked!');E('resultDetail').textContent=party===1?tr('1人で挑戦','Solo challenge'):tr((player+1)+'人目で落下。'+party+'人のチーム記録','The piece fell on Player '+(player+1)+'’s turn. '+party+'-player team score.');const key='nikunekoOpenTowerBest'+party,old=+read(key,0)||0,best=Math.max(score,old);save(key,best);E('best').textContent=(score>old?tr('新記録！　','New record! '):'')+tr('ベスト '+best+'個','Best: '+best);const x=E('share-x');x.hidden=party!==1;if(party===1)x.href=scoreShareIntent(score);else x.removeAttribute('href');E('share-score').hidden=party!==1;E('share-status').hidden=true;E('share-text').hidden=true;shareSession++;E('resultTitle').focus({preventScroll:true})}
+function result(){mode='result';E('results').hidden=false;E('controls').hidden=true;E('hud').hidden=true;notice('');E('resultTitle').textContent=tr('台の横に落ちた！','A piece fell off!');E('total').textContent=tr(score+'個 のせた！',score+' stacked!');E('resultDetail').textContent=party===1?tr('1人で挑戦','Solo challenge'):tr((player+1)+'人目で落下。'+party+'人のチーム記録','The piece fell on Player '+(player+1)+'’s turn. '+party+'-player team score.');const key='nikunekoOpenTowerBest'+party,old=party===1?soloBest:+read(key,0)||0,best=Math.max(score,old);save(key,Math.max(best,+read(key,0)||0));E('best').textContent=(score>old?tr('新記録！　','New record! '):'')+tr('ベスト '+best+'個','Best: '+best);const x=E('share-x');x.hidden=party!==1;E('results').querySelector('.tag').textContent=party===1?'SOLO RECORD':'PARTY RECORD';if(party===1)x.href=scoreShareIntent(score);else x.removeAttribute('href');E('share-score').hidden=party!==1;E('share-status').hidden=true;E('share-text').hidden=true;shareSession++;E('resultTitle').focus({preventScroll:true})}
 let shareSession=0;
 function scoreShareText(count){
  return tr('🎄 にくねこ クリスマスタワー\nひとりモードで '+count+'個積んだよ！','🎄 Nikuneko Christmas Tower\nI stacked '+count+' '+(count===1?'piece':'pieces')+' in solo mode!');
 }
+function gameUrl(){return 'https://nikuneko.com/games/christmas-tower/'+tr('','?lang=en')}
 function scoreShareIntent(count){
  const text=scoreShareText(count);
- const gameUrl='https://nikuneko.com/games/christmas-tower/'+tr('','?lang=en');
- return 'https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(gameUrl);
+ return 'https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(gameUrl());
 }
 async function shareScore(){
  if(mode!=='result'||party!==1)return;
  const run=shareSession,status=E('share-status'),field=E('share-text'),text=scoreShareText(score);
  const stillHere=()=>mode==='result'&&party===1&&run===shareSession;
- if(navigator.share)try{await navigator.share({text});return}catch(error){if(error?.name==='AbortError')return}
+ const url=gameUrl();
+ if(navigator.share)try{await navigator.share({text,url});return}catch(error){if(error?.name==='AbortError')return}
  if(!stillHere())return;
  if(navigator.clipboard?.writeText)try{
-  await navigator.clipboard.writeText(text);
+  await navigator.clipboard.writeText(text+'\n'+url);
   if(stillHere()){field.hidden=true;status.textContent=tr('記録をコピーしたよ','Score copied.');status.hidden=false}
   return;
  }catch{}
  if(stillHere()){
-  field.value=text;field.hidden=false;field.focus({preventScroll:true});field.select();
+  field.value=text+'\n'+url;field.hidden=false;field.focus({preventScroll:true});field.select();
   status.textContent=tr('選択した記録をコピーしてね','Copy the selected score text.');status.hidden=false;
  }
 }
-function resize(){const r=cvs.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);width=r.width;height=r.height;side=width>height&&height<490;S=Math.min(width/(side?680:429),height/(side?395:575),1.45);X=width*(side?.32:.50)-210*S;Y=height*(side?.88:.84);cvs.width=Math.round(width*d);cvs.height=Math.round(height*d);ctx.setTransform(d,0,0,d,0,0)}
-new ResizeObserver(resize).observe(cvs);resize();
+function resize(){const r=cvs.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);width=r.width;height=r.height;side=width>height&&height<=490;S=Math.min(width/(side?680:429),height/(side?395:575),1.45);X=width*(side?.32:.50)-210*S;Y=height*(side?.88:.84);cvs.width=Math.round(width*d);cvs.height=Math.round(height*d);ctx.setTransform(d,0,0,d,0,0)}
+function layoutMenu(){
+ if(E('menu').hidden)return;
+ const logo=E('title-art').getBoundingClientRect();
+ const rules=document.querySelector('.rules-short').getBoundingClientRect();
+ const space=rules.top-logo.bottom;
+ menuScale=Math.min(S,(space-6)/155);
+ menuDeck=logo.bottom-cvs.getBoundingClientRect().top+space/2+40*menuScale;
+}
+const layoutObserver=new ResizeObserver(()=>{resize();layoutMenu()});
+layoutObserver.observe(cvs);
+layoutObserver.observe(document.querySelector('#menu .card'));
+resize();layoutMenu();
 function path(points,fill,stroke){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
 function oval(x,y,rx,ry,col){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,6.284);ctx.fillStyle=col;ctx.fill()}
 function rect(x,y,w,h,r,col){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=col;ctx.fill()}
@@ -399,19 +423,23 @@ function bg(now){
 }
 function frame(now){const elapsed=last?now-last:PHYS_STEP;last=now;ctx.clearRect(0,0,width,height);bg(now);stepPhysics(elapsed,now);if(statusUntil&&now>=statusUntil){statusUntil=0;E('notice').textContent=''}
 const home=mode==='menu', free=mode==='lost'||mode==='result';
-const focus=fall?(-fall.p.body.position.y+32):launchBottom()+63;
-const want=home||free?0:Math.max(0,focus-(Y-84)/S);
-camera+=(want-camera)*(reduced?1:free?.17:.115);
-ctx.save();const menuScale=home&&!side?Math.min(S,height*.48/330):S;ctx.translate(home&&!side?width*.5-210*menuScale:X,home&&!side?Math.min(Y,height*.55):Y+camera*S);ctx.scale(menuScale,menuScale);
+const focus=fall?(-fall.p.body.position.y+32):launchBottom()+66;
+const want=home||free?0:Math.max(0,focus-(Y-(side?120:134))/S);
+const rate=free ? .17 : .115;
+camera+=(want-camera)*(reduced?1:1-Math.pow(1-rate,elapsed/16.67));
+ctx.save();const scale=home?(side?Math.min(S,width*.46/330):menuScale):S;
+ctx.translate(home?width*(side?.26:.5)-210*scale:X,home?(side?height*.67:menuDeck):Y+camera*S);
+ctx.scale(scale,scale);
 oval(210,23,162,11,'#091626a0');
 if(artReady(deckArt)){ctx.imageSmoothingEnabled=true;ctx.drawImage(deckArt,DECK.left,0,DECK.right-DECK.left,29)}
 else {rect(DECK.left,0,DECK.right-DECK.left,22,5,'#743f3c');rect(DECK.left,0,DECK.right-DECK.left,5,2,'#ffdfa0')}
-if(home){[['gold',100,0],['oniku',100,34],['neko',177,0],['mint',232,0],['shi',235,49],['gift',316,0],['sumomo',315,43]].forEach(([kind,x,y])=>drawObj({...obj(kind,x),y}));star(176,-145,11,'#ffe09b');star(230,-170,6,'#ffd8ee');star(279,-137,5,'#ffe09b')}
+if(home){[['gold',100,0],['oniku',100,53],['neko',172,0],['mint',235,0],['shi',235,54],['gold',319,0],['sumomo',319,53]].forEach(([kind,x,y])=>drawObj({...obj(kind,x),y}));star(165,-95,9,'#ffe09b');star(192,-72,6,'#ffd8ee');star(62,-94,5,'#ffe09b')}
 else{
  for(const p of stack)drawBody(p,now);
  if(!fall&&mode==='play'&&(drag?.moved||selectedTray!==null)){
   const kind=queue[drag?.moved?drag.slot:selectedTray],p=obj(kind,aim);
-  const y=drag?.moved?dragHeight(drag.y,p):launchBottom();
+  const y=launchBottom();
+  drawGuide(p,y);
   drawObj({...p,y});
  }
 }
@@ -419,15 +447,25 @@ if(!home)drawMerge(now);
 for(let i=dust.length-1;i>=0;i--){const p=dust[i],t=(now-p.at)/p.life;if(t>=1){dust.splice(i,1);continue}ctx.globalAlpha=(1-t)*.94;star(p.x+p.dx*t,-p.y-p.dy*t+67*t*t,p.r,p.col);ctx.globalAlpha=1}
 ctx.restore();if(mode==='lost')drawEdgeSignal(now);requestAnimationFrame(frame)}
 function pointer(e){const b=cvs.getBoundingClientRect();move((e.clientX-b.left-X)/S)}
-function dragHeight(clientY,p){
- const b=cvs.getBoundingClientRect();
- const hand=(Y+camera*S-(clientY-b.top))/S-p.h/2+21;
- return clamp(hand,(roofUnder(p)??0)+38,launchBottom()+70);
+function drawGuide(p,y){
+ const roof=roofUnder(p);
+ const risky=roof===null||(roof===0&&(p.x<DECK.left||p.x>DECK.right));
+ const target=roof??-12;
+ ctx.save();
+ ctx.strokeStyle=risky?'#ff9a95':'#ffe6a8';
+ ctx.lineWidth=1.6;
+ ctx.setLineDash([3,5]);
+ ctx.beginPath();ctx.moveTo(p.x,-y+4);ctx.lineTo(p.x,-target-4);ctx.stroke();
+ ctx.setLineDash([]);
+ ctx.lineWidth=3;
+ ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(p.x-10,-target-2);ctx.lineTo(p.x+10,-target-2);ctx.stroke();
+ ctx.restore();
 }
 function startDrag(e,slot){
  if(e.button!==0||!e.isPrimary||mode!=='play'||fall||drag)return;
  skipTrayClick=false;
- drag={id:e.pointerId,slot,x0:e.clientX,y0:e.clientY,y:e.clientY,moved:false};
+ drag={id:e.pointerId,slot,x0:e.clientX,y0:e.clientY,moved:false};
  e.currentTarget.setPointerCapture(e.pointerId);
 }
 function moveDrag(e){
@@ -435,19 +473,20 @@ function moveDrag(e){
  const was=drag.moved;
  drag.moved=was||Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)>8;
  if(!drag.moved)return;
- drag.y=e.clientY;pointer(e);
+ pointer(e);
  if(!was)renderTrays();
 }
 function finishDrag(e,cancel=false){
  if(drag?.id!==e.pointerId)return;
  const {slot,moved}=drag, b=cvs.getBoundingClientRect();
  const min=E('piece-tray').getBoundingClientRect().bottom+4;
- const max=E('controls').getBoundingClientRect().top-2;
+ const max=side?b.bottom:E('controls').getBoundingClientRect().top-2;
+ const boardX=(e.clientX-b.left-X)/S;
  drag=null;skipTrayClick=moved||cancel;
  if(skipTrayClick)selectedTray=null;
- if(!cancel&&moved&&e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=min&&e.clientY<=max){
+ if(!cancel&&moved&&boardX>=0&&boardX<=420&&e.clientY>=min&&e.clientY<=max){
   pointer(e);
-  letGo(slot,dragHeight(e.clientY,obj(queue[slot],aim)));
+  letGo(slot);
  }
  hud();
 }
@@ -470,13 +509,13 @@ function enableTray(i){
 }
 enableTray(0);enableTray(1);
 cvs.addEventListener('touchmove',keepTouchOnGame,{passive:false});
-cvs.addEventListener('pointerdown',e=>{if(!e.isPrimary||mode!=='play'||fall)return;pointer(e);cvs.setPointerCapture(e.pointerId)});cvs.addEventListener('pointermove',e=>{if(cvs.hasPointerCapture(e.pointerId))pointer(e)});
+cvs.addEventListener('pointerdown',e=>{if(!e.isPrimary||mode!=='play'||fall||drag)return;pointer(e);cvs.setPointerCapture(e.pointerId)});cvs.addEventListener('pointermove',e=>{if(!drag&&cvs.hasPointerCapture(e.pointerId))pointer(e)});
 document.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>choose(+b.dataset.n)));
 E('start').addEventListener('click',()=>{audioStart();setup(selected)});E('again').addEventListener('click',()=>setup(selected));E('ready').addEventListener('click',ready);E('drop').addEventListener('click',()=>letGo());E('end').addEventListener('click',nextPlayer);E('lx').addEventListener('click',()=>move(aim-10));E('rx').addEventListener('click',()=>move(aim+10));
 E('share-score').addEventListener('click',shareScore);
-E('players').addEventListener('click',()=>{mode='menu';E('results').hidden=true;E('menu').hidden=false;E('start').focus({preventScroll:true})});
+E('players').addEventListener('click',()=>{mode='menu';E('results').hidden=true;E('menu').hidden=false;layoutMenu();E('start').focus({preventScroll:true})});
 E('audio').addEventListener('click',()=>{sound=!sound;if(gain)gain.gain.value=sound?.51:0;if(sound)audioStart();save('nikunekoTowerMute',sound?'no':'yes');soundUI()});
-document.addEventListener('keydown',e=>{if(mode!=='play')return;if(e.code==='Digit1'||e.code==='Digit2'){e.preventDefault();selectTray(e.code==='Digit1'?0:1);return}if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();move(aim+(e.code==='ArrowLeft'?-7:7));return}if(e.code==='Space'&&!e.repeat&&!['audio','end','lx','rx','tray0','tray1'].includes(e.target.id)){e.preventDefault();letGo()}});
+document.addEventListener('keydown',e=>{if(mode!=='play'||drag||e.altKey||e.ctrlKey||e.metaKey)return;if(e.code==='Digit1'||e.code==='Digit2'){e.preventDefault();selectTray(e.code==='Digit1'?0:1);return}if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();move(aim+(e.code==='ArrowLeft'?-7:7));return}if(e.code==='Space'&&selectedTray!==null&&!['audio','end','lx','rx'].includes(e.target.id)){e.preventDefault();if(!e.repeat)letGo()}});
 requestAnimationFrame(frame);
 })();
 </script></body></html>

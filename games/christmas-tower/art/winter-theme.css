@@ -15,8 +15,46 @@ button:not(.main-btn,.piece-card):hover{background:#35505a}
 #menu .title-logo{width:min(100%,460px);margin:0 auto;line-height:0}
 #menu .title-logo img{display:block;width:100%;height:auto}
 .rules-short{font-size:clamp(.9rem,3.5vw,1.05rem);color:#ffeed1}
-@media(max-height:490px) and (orientation:landscape){#menu .title-logo{max-width:min(100%,345px)}.rules-short{font-size:.88rem}}
+@media(max-height:490px) and (orientation:landscape){.rules-short{font-size:.88rem}}
 #share-text{background:#132630}
 .gift-thumb.art-preview{box-shadow:none;background-color:transparent!important;background-position:center;background-repeat:no-repeat;background-size:contain;clip-path:none!important}
 .gift-thumb.art-preview:after{display:none}
 .notice{color:#ffeac1;text-shadow:0 2px 5px #091521,0 0 15px #142736;font-size:clamp(1.1rem,4vw,1.75rem)}
+
+/* Reserve a clear stage between the sign and the rules for the canvas cast. */
+@media (min-height:491px), (orientation:portrait){
+  #menu{align-items:center;background:linear-gradient(#0a192533,transparent 52%,#081824d9)}
+  #menu .title-logo{width:min(100%,52dvh,460px);margin-bottom:clamp(98px,24dvh,232px)}
+  #menu .rules-short{margin:0 auto 12px;text-shadow:0 2px 5px #091b25;text-wrap:balance}
+  #menu .card{padding-block:8px}
+}
+#menu .language-link{display:block;width:max-content;margin:10px auto 0;padding:6px 12px}
+#menu .counts button[aria-pressed=true]{background:#f6d297;color:#302124;border-color:#fff1c5}
+.piece-art img{image-rendering:pixelated}
+.piece-art img[src*="sumomo"]{image-rendering:auto}
+#lx,#rx{min-width:44px}
+@media (max-height:600px) and (orientation:portrait){
+  #menu .title-logo{width:min(100%,46dvh);margin-bottom:21dvh}
+  #menu .counts,#modeHint{margin-block:6px}
+  #menu .language-link{margin-top:4px}
+}
+@media (max-height:490px) and (orientation:landscape){
+  #menu .language-link{display:inline-block;margin:0 0 0 6px;padding:4px}
+  .game{min-height:0}
+  #piece-tray{top:max(65px,calc(env(safe-area-inset-top) + 58px))}
+  .tile{padding:3px 8px}
+  .tile strong{font-size:1rem}
+  #menu{padding-block:6px}
+  #menu .card{padding:0}
+  #menu .counts{margin:5px auto}
+  #menu .title-logo{width:min(100%,61dvh)}
+  .notice{left:78%;top:42%;font-size:.98rem}
+  .center{align-items:safe center}
+  .center .card{padding:10px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .piece-card[aria-pressed=true]:not(:disabled) .piece-art{transform:translateY(-2px)}
+  .piece-art{transition:transform .14s ease-out}
+  .center:not([hidden]) .card{animation:reveal .23s ease-out}
+  @keyframes reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+}
