@@ -156,22 +156,6 @@ function notice(s,col='#ffe4a4',duration=950){E('notice').textContent=s;E('notic
 function nextPlayer(){if(mode!=='play'||fall||left===3||drag)return;notice('');if(party===1){left=3;round++;hud();return}selectedTray=null;player=(player+1)%party;if(player===0)round++;mode='handoff';left=3;E('whosNext').textContent=tr((player+1)+'人目の番','Player '+(player+1)+'’s turn');E('whosNext').style.color=playerColors[player];E('handoffText').textContent=tr('ここまで '+score+' 個。端末を渡してね。',score+' stacked so far. Pass the device!');E('handoff').hidden=false;E('controls').hidden=true;hud();E('ready').focus({preventScroll:true})}
 function ready(){if(mode!=='handoff')return;mode='play';E('handoff').hidden=true;E('controls').hidden=false;hud();E('tray0').focus({preventScroll:true})}
 function launchBottom(){return stack.reduce((y,p)=>Math.max(y,-p.body.bounds.min.y),0)+92}
-function roofUnder(p,blocks=stack){
- const lo=p.x-p.w/2+.65,hi=p.x+p.w/2-.65;
- let relief=hi>DECK.left&&lo<DECK.right?0:null;
- for(const q of blocks){
-  const b=q.body;
-  if(b.bounds.max.x<=lo||b.bounds.min.x>=hi)continue;
-  const vs=b.vertices;
-  for(let i=0;i<vs.length;i++){
-   const u=vs[i],v=vs[(i+1)%vs.length];
-   if(u.x>=lo&&u.x<=hi)relief=Math.max(relief??-Infinity,-u.y);
-   if(u.x===v.x)continue;
-   for(const border of [lo,hi])if(border>Math.min(u.x,v.x)&&border<Math.max(u.x,v.x))relief=Math.max(relief??-Infinity,-u.y-(v.y-u.y)*(border-u.x)/(v.x-u.x));
-  }
- }
- return relief;
-}
 function letGo(slot=selectedTray){
  if(mode!=='play'||fall||drag||!left||!queue[slot])return;
  audioStart();
@@ -439,7 +423,6 @@ else{
  if(!fall&&mode==='play'&&(drag?.moved||selectedTray!==null)){
   const kind=queue[drag?.moved?drag.slot:selectedTray],p=obj(kind,aim);
   const y=launchBottom();
-  drawGuide(p,y);
   drawObj({...p,y});
  }
 }
@@ -447,21 +430,6 @@ if(!home)drawMerge(now);
 for(let i=dust.length-1;i>=0;i--){const p=dust[i],t=(now-p.at)/p.life;if(t>=1){dust.splice(i,1);continue}ctx.globalAlpha=(1-t)*.94;star(p.x+p.dx*t,-p.y-p.dy*t+67*t*t,p.r,p.col);ctx.globalAlpha=1}
 ctx.restore();if(mode==='lost')drawEdgeSignal(now);requestAnimationFrame(frame)}
 function pointer(e){const b=cvs.getBoundingClientRect();move((e.clientX-b.left-X)/S)}
-function drawGuide(p,y){
- const roof=roofUnder(p);
- const risky=roof===null||(roof===0&&(p.x<DECK.left||p.x>DECK.right));
- const target=roof??-12;
- ctx.save();
- ctx.strokeStyle=risky?'#ff9a95':'#ffe6a8';
- ctx.lineWidth=1.6;
- ctx.setLineDash([3,5]);
- ctx.beginPath();ctx.moveTo(p.x,-y+4);ctx.lineTo(p.x,-target-4);ctx.stroke();
- ctx.setLineDash([]);
- ctx.lineWidth=3;
- ctx.lineCap='round';
- ctx.beginPath();ctx.moveTo(p.x-10,-target-2);ctx.lineTo(p.x+10,-target-2);ctx.stroke();
- ctx.restore();
-}
 function startDrag(e,slot){
  if(e.button!==0||!e.isPrimary||mode!=='play'||fall||drag)return;
  skipTrayClick=false;
