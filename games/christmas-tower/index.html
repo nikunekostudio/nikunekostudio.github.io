@@ -17,6 +17,15 @@ html[data-tower-play] .game{position:fixed;inset:0;min-height:0}
 </style><link rel="stylesheet" href="art/winter-theme.css?v=2">
 <link rel="canonical" href="https://nikuneko.com/games/christmas-tower/"><meta property="og:type" content="website"><meta property="og:url" content="https://nikuneko.com/games/christmas-tower/"><meta property="og:title" content="にくねこ クリスマスタワー"><meta property="og:description" content="おにくたちとプレゼントを積もう。1〜4人で遊べる無料ブラウザゲーム。"><meta property="og:image" content="https://nikuneko.com/assets/nikuneko-christmas-tower-cover-v2.jpg"><meta name="twitter:card" content="summary_large_image">
 <style>
+ #hud.record .tile:first-child{background:linear-gradient(130deg,#ffe8a9,#e7a745);border-color:#fff1bc;box-shadow:0 0 12px #ffa93666;white-space:nowrap}
+ #hud.record #turnLabel,#hud.record #turn{color:#522806}
+ #hud.record #turn{font-size:.94rem}
+ #hud.record #turn::before{content:"♛";margin-right:3px}
+ #hud.record #points{display:inline-block;color:#ffdb78;text-shadow:0 0 8px #ffb52e88}
+ @media(prefers-reduced-motion:no-preference){
+  #hud.record .tile:first-child{animation:recordGlow 2.4s ease-in-out infinite}
+  @keyframes recordGlow{50%{box-shadow:0 0 18px #ffc34fa8,inset 0 0 9px #fff3c4}}
+ }
  #rankBox{box-sizing:border-box;width:min(92vw,390px);max-height:92dvh;overflow:auto;touch-action:pan-y;background:#112638;color:#fff3d2;border:1px solid #dba761;border-radius:18px;padding:18px;text-align:center}
  #rankBox::backdrop{background:#041323ce}
  #rankBox h2{font-size:20px;margin:0 0 12px}
@@ -211,7 +220,15 @@ function setup(n){impact=null;
  soloBest=Number(read('nikunekoOpenTowerBest1',0))||0;
  E('remaining-label').textContent=n===1?tr('ベスト','Best'):tr('あと落とせる','Drops left');
  party=n;player=0;left=3;round=1;score=drawIndex=streak=0;rareAt=5+Math.floor(Math.random()*5);stack=[];queue=['gold'];selectedTray=null;drag=null;skipTrayClick=false;aim=210;fall=null;dust=[];edgeFx=mergeFx=null;camera=0;acc=0;initPhysics();wraps[0]=null;refill(1);mode='play';musicStep=0;nextBeat=0;celebration=null;E('menu').hidden=true;E('results').hidden=true;E('handoff').hidden=true;E('hud').hidden=false;E('controls').hidden=false;E('end').hidden=party===1;notice('');hud();E('tray0').focus({preventScroll:true})}
-function hud(){E('turnLabel').textContent=party===1?tr('ひとりで挑戦','Solo challenge'):tr(round+' 周目','Round '+round);E('turn').textContent=party===1?tr('ソロ','Solo'):tr((player+1)+'人目','Player '+(player+1));E('turn').style.color=playerColors[player];E('left').textContent=pieceCount(party===1?Math.max(score,soloBest):left);E('points').textContent=pieceCount(score);renderTrays();const btn=mode!=='play'||!!fall||!left;E('drop').disabled=E('lx').disabled=E('rx').disabled=btn||selectedTray===null;E('end').disabled=btn||left===3}
+function hud(){
+ const record=party===1&&score>soloBest;
+ E('hud').classList.toggle('record',record);
+ E('turnLabel').textContent=record?tr('ベスト記録','Personal'):party===1?tr('ひとりで挑戦','Solo challenge'):tr(round+' 周目','Round '+round);
+ E('turn').textContent=record?tr('更新中','Best!'):party===1?tr('ソロ','Solo'):tr((player+1)+'人目','Player '+(player+1));
+ E('turn').style.color=record?'':playerColors[player];
+ if(party===1)E('remaining-label').textContent=record?tr('前ベスト','Previous'):tr('ベスト','Best');
+ E('left').textContent=pieceCount(party===1?soloBest:left);
+ E('points').textContent=pieceCount(score);renderTrays();const btn=mode!=='play'||!!fall||!left;E('drop').disabled=E('lx').disabled=E('rx').disabled=btn||selectedTray===null;E('end').disabled=btn||left===3}
 function choose(n){selected=n;document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.n===n)));E('start').textContent=n===1?tr('ひとりで開始','Start solo'):tr('パーティー開始','Start game');
  E('modeHint').textContent=n===1?tr('同じキャラを重ねると合体！','Stack matching regular characters to merge!'):tr('1台で交代、1ターン3個まで。','Share one device. Up to 3 drops per turn.')}
 function clamp(v,a,b){return Math.max(a,Math.min(v,b))}
@@ -461,9 +478,18 @@ function settle(now){
  const neat=Math.abs(b.angle-Math.round(b.angle/quarterTurn)*quarterTurn)<.055;
  streak=neat?streak+1:0;
  const milestone=milestoneFor(score);
- if(milestone)celebrate(score,now,milestone);
+ const newBest=party===1&&score===soloBest+1;
+ if(newBest){
+  const label=tr('自己ベスト更新','New best');
+  // Use one fanfare even when the record coincides with a milestone.
+  const special=milestone&&milestone[1];
+  celebrate(score,now,[Math.max(3,milestone?.[0]||0),special||label]);
+ }else if(milestone)celebrate(score,now,milestone);
  else if(p.kind==='sumomo'){notice(tr('すももちゃん、着地！','Sumomo has landed!'),'#ffe3fe');cue('rare');burst(b.position.x,-b.position.y,36,'#f3b9f7',now)}
  else if(neat&&!grew){notice(streak>=3?tr(streak+'連続 ぴったり！',streak+' clean landings in a row!'):tr('ぴったり！','Nice landing!'),'#ffe09b');cue('nice');burst(b.position.x,-b.bounds.max.y,streak>=3?8:4,p.col,now)}
+ if(party===1&&score>soloBest&&!reduced){
+  E('points').animate?.([{transform:'scale(1)'},{transform:'scale(1.23)'},{transform:'scale(1)'}],{duration:330,easing:'ease-out'});
+ }
  if(party===1&&score>soloBest&&score>Number(read('nikunekoOpenTowerBest1',0)))save('nikunekoOpenTowerBest1',score);
  if(!left&&party===1){left=3;round++}
  else if(!left){mode='hold';setTimeout(()=>{if(mode==='hold'){mode='play';nextPlayer()}},milestone?1550:550)}
