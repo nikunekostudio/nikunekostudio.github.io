@@ -6,6 +6,7 @@
   // partially translated; do not advertise them as complete hreflang alternates.
 
   const dictionary={
+    'LINEマンガ ↗':'LINE Manga ↗',
     'すももちゃん日記':'Sumomo’s Diary',
     '開発ブログ':'Development Blog',
     '応募受付は終了しました。ご参加ありがとうございました。':'Entries are closed. Thank you for taking part!',
