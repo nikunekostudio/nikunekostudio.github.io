@@ -17,7 +17,7 @@ function metadata(p, html) {
   return {...p,title:p.title||decode(html.match(/<title>([\s\S]*?)<\/title>/i)[1]),description:p.description||decode(attr(oldMeta(html,'description')||'','content')||p.enDescription),image,url:origin+p.path};
 }
 function graph(m) {
-  const org={'@type':'Organization','@id':origin+'/#organization',name:'にくねこスタジオ',alternateName:['Nikuneko Studio','にくねこ企画'],url:origin+'/',logo:origin+'/assets/logo.png',sameAs:['https://x.com/nikunekokikaku','https://suzuri.jp/nikuneko','https://www.youtube.com/@user-nikunekokikaku']};
+  const org={'@type':'Organization','@id':origin+'/#organization',name:'にくねこスタジオ',alternateName:['Nikuneko Studio','にくねこ企画'],url:origin+'/',logo:origin+'/assets/logo.png',sameAs:['https://x.com/nikunekokikaku','https://suzuri.jp/nikuneko_artworks','https://www.youtube.com/@user-nikunekokikaku']};
   const nodes=m.path==='/'?[org,{'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'Nikuneko Studio',alternateName:['にくねこスタジオ','にくねこ企画'],publisher:{'@id':org['@id']}}]:[];
   if(m.game&&!m.collection) nodes.push({'@type':'VideoGame','@id':m.url+'#game',name:m.name,alternateName:m.en,url:m.url,description:m.description,image:m.image,genre:m.genre,gamePlatform:'Web browser',applicationCategory:'Game',isAccessibleForFree:true,playMode:'https://schema.org/SinglePlayer',publisher:{'@type':'Organization','@id':org['@id'],name:org.name,alternateName:org.alternateName,url:org.url}});
   if(m.path!=='/') {
