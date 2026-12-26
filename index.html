@@ -79,13 +79,13 @@
 @media(max-width:700px){.hero{grid-template-areas:"intro" "video" "feature";grid-template-rows:auto}.home-short{padding:10px 12px}}
 @media(max-width:385px){.home-short.is-playing .short-screen{margin-inline:auto}.home-short.is-playing .short-copy{flex-basis:100%;text-align:center}}
 .short-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* Christmas spotlight */
-.hero-intro{background:linear-gradient(135deg,#edf2e6,#e4ebdf);border-color:#c9d7c4}
-.feature{border-color:#263d46;box-shadow:5px 5px 0 #e6d5ad}
-.feature .cover{background:#182838}
-.feature .tag{color:#8d282b}
-.feature .play{background:#236247}
-.feature .play:hover{background:#194c36}
+/* Year-end diary spotlight */
+.hero-intro{background:linear-gradient(135deg,#f4ede1,#e7eee8);border-color:#dddcd0}
+.feature{border-color:#4b4139;box-shadow:5px 5px 0 #e8d9c5}
+.feature .cover{background:#f5e8dd;aspect-ratio:3/2}
+.feature .tag{color:#9d3e37}
+.feature .play{background:#9d3e37}
+.feature .play:hover{background:#7b302b}
 .race-link{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);background:#f7f5ed;text-decoration:none}
 .race-link img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
 .race-link small{display:block;color:#6f6254;font-size:.75rem;font-weight:750}
@@ -162,7 +162,7 @@
 
   <main>
     <div class="wrap">
-<div class="hero"><section class="hero-intro"><div class="logo-window"><img class="logo" src="assets/logo.png" alt="" width="1984" height="1984"></div><h1 data-home-en="Christmas with Nikuneko!">クリスマスも、<br>にくねこと。</h1><p data-home-en="Play a free Christmas game solo or with friends.">ひとりでも、みんなでも。クリスマスを楽しもう。</p><div class="cast" aria-hidden="true"><img src="assets/oniku.png" alt="" width="1280" height="1280"><img src="assets/shiitake.png" alt="" width="1280" height="1280"><img src="assets/kani.png" alt="" width="1280" height="1280"></div></section>
+<div class="hero"><section class="hero-intro"><div class="logo-window"><img class="logo" src="assets/logo.png" alt="" width="1984" height="1984"></div><h1 data-home-en="End the year with Nikuneko!">年末も、<br>にくねこと。</h1><p data-home-en="A little year-end cleaning with Sumomo and her new housemates.">すももちゃんと新しい同居人。年末のお掃除はどうなるかな？</p><div class="cast" aria-hidden="true"><img src="assets/oniku.png" alt="" width="1280" height="1280"><img src="assets/shiitake.png" alt="" width="1280" height="1280"><img src="assets/kani.png" alt="" width="1280" height="1280"></div></section>
 <section class="home-short" aria-labelledby="home-short-title">
   <div class="short-screen">
     <a class="short-preview" id="home-short-preview" href="https://www.youtube.com/shorts/b3efuNLiIJo">
@@ -178,17 +178,21 @@
     <a class="short-link" href="https://www.youtube.com/shorts/b3efuNLiIJo" data-home-en="Watch on YouTube ↗">YouTubeで見る ↗</a>
   </div>
 </section>
-<article class="feature" aria-labelledby="christmas-feature-title">
-  <img class="cover" src="assets/nikuneko-christmas-tower-cover-v2.jpg" width="1200" height="675" alt="にくねこ クリスマスタワーのゲームイラスト" fetchpriority="high">
+<article class="feature" aria-labelledby="diary-feature-title">
+  <a href="blog/sumomo-diary-07/"><img class="cover" src="blog/sumomo-diary-07/images/sumomo-diary-07-motion.jpg" width="1536" height="1024" alt="年末のお掃除をするおにくと、すももちゃんとねこ" fetchpriority="high"></a>
   <div class="feature-inner">
-    <p class="tag" data-home-en="Christmas · Free · 1–4 players">クリスマス · 無料 · 1〜4人</p>
-    <h2 id="christmas-feature-title" data-home-en="Nikuneko Christmas Tower">にくねこ クリスマスタワー</h2>
-    <p class="desc" data-home-en="Stack gifts and the Nikuneko crew. If a piece falls off the platform, it's game over!">おにくたちとプレゼントを積もう。台から落ちたら終了！</p>
-    <div class="actions"><a class="play" href="games/christmas-tower/" data-home-en="Play now">今すぐ遊ぶ</a><a class="list" href="games/" data-home-en="More games">ほかのゲーム</a></div>
+    <p class="tag" data-home-en="Sumomo’s Diary · Latest episode">すももちゃん日記 · 最新話</p>
+    <h2 id="diary-feature-title" data-home-en="Episode 7: New Housemates">第7話 新しい同居人</h2>
+    <p class="desc" data-home-en="Oniku and Neko have moved in with me. They helped me clean today, too!">おにくとねこがうちに住むことになったよ。今日はお掃除も手伝ってもらっちゃった。</p>
+    <div class="actions"><a class="play" href="blog/sumomo-diary-07/" data-home-en="Read the diary">日記を読む</a><a class="list" href="blog/" data-home-en="More diary entries">日記一覧</a></div>
   </div>
   <a class="race-link" href="games/#nikuneko-race">
     <img src="assets/nikuneko-race-cover.webp" width="1200" height="675" alt="" loading="lazy" decoding="async">
     <span><small data-home-en="Also playable · Racing">こちらも遊べる · レース</small><strong data-home-en="Meteors Often Fall in Kyushu">九州では隕石がよく落ちてくる</strong></span><span class="arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="race-link" href="games/christmas-tower/">
+    <img src="assets/nikuneko-christmas-tower-cover-v2.jpg" width="1200" height="675" alt="" loading="lazy" decoding="async">
+    <span><small data-home-en="Party game · 1–4 players">パーティゲーム · 1〜4人</small><strong data-home-en="Nikuneko Christmas Tower">にくねこ クリスマスタワー</strong></span><span class="arrow" aria-hidden="true">→</span>
   </a>
 </article></div>
 <a class="gallery-update" href="gallery/#style-color">
@@ -205,7 +209,6 @@
   </div>
   <span class="read-manga" data-home-en="Read on LINE Manga (Japanese) ↗">LINEマンガで読む ↗</span>
 </a>
-<article class="diary"><img src="blog/sumomo-diary-07/images/sumomo-diary-07-motion.jpg" width="1536" height="1024" alt="" loading="lazy"><div><p class="tag" data-home-en="Sumomo’s Diary · Episode 7">すももちゃん日記 · 第7話</p><h2><a href="blog/sumomo-diary-07/" data-home-en="New Housemates">新しい同居人</a></h2><p data-home-en="Oniku and Neko have moved in with me. They helped me clean today, too!">おにくとねこがうちに住むことになったよ。今日はお掃除も手伝ってもらっちゃった。</p></div></article>
     </div>
     <div class="content">
     <div class="welcome">
@@ -250,7 +253,7 @@
     if (document.documentElement.lang === 'en') {
       document.querySelectorAll('[data-home-en]').forEach(el => { el.textContent = el.dataset.homeEn; });
       document.querySelector('.main-nav').setAttribute('aria-label', 'Main menu');
-      document.querySelector('.cover').alt = 'Nikuneko Christmas Tower game illustration';
+      document.querySelector('.cover').alt = 'Oniku cleaning with Sumomo and Neko at the end of the year';
     }
 
     (() => {
