@@ -11,6 +11,7 @@ input,textarea{font:inherit;max-width:100%;width:100%;padding:8px;margin-top:10p
 <h1>セーブデータ管理</h1><p class="muted">にくねこ爆走列島</p>
 <section><h2>現在のデータ</h2><p id="current" class="amount">確認中…</p><p class="muted">所持金・車・装備・クリア記録・設定をまとめて保存します。データは端末内だけで処理されます。</p><button class="primary" id="download">バックアップを保存</button><button id="showCopy">テキストで書き出す</button><textarea id="copyText" readonly hidden aria-label="セーブデータのテキスト"></textarea><p id="copyHint" hidden class="muted">長押ししてすべて選択し、コピーしてください。</p></section>
 <section><h2>バックアップを読み込む</h2><p class="muted">旧版で保存したJSONを選択、または書き出したテキストを貼り付けてください。現在のデータがある場合は、先にバックアップを取ってください。</p><label for="file">JSONファイル</label><input type="file" id="file" accept=".json,application/json"><label for="paste">テキストで読み込む</label><textarea id="paste" placeholder="バックアップのテキストを貼り付け" spellcheck="false" autocomplete="off"></textarea><button id="check">内容を確認</button><p id="preview" hidden class="amount"></p><label id="approveLabel" hidden><input id="approve" type="checkbox" style="width:auto;margin:0 8px 0 0">現在のデータを置き換えることを確認しました</label><br><button class="primary" id="restore" disabled>読み込む</button></section>
+<section><h2>個別引き継ぎコード</h2><p class="muted">旧版のデータを直接書き出せないときに、運営から発行されたコードを入力してください。既に公式版で進めたセーブは残します。</p><label for="migrationCode">引き継ぎコード</label><textarea id="migrationCode" placeholder="運営から届いたコードを貼り付け" autocomplete="off" spellcheck="false"></textarea><button id="verifyCode">内容を確認</button><p id="codeSummary" class="amount" hidden></p><label id="codeApproveLabel" hidden><input id="codeApprove" type="checkbox" style="width:auto;margin:0 8px 0 0">確認した内容を反映します</label><br><button id="applyCode" class="primary" disabled>コードを適用</button><p class="muted">このブラウザで同じコードを2回適用することはできません。コードの共有はお控えください。</p></section>
 <p id="status" role="status" aria-live="polite"></p>
 </main>
 <script>
@@ -73,5 +74,69 @@ $('paste').addEventListener('input',()=>{resetCandidate();$('file').value=''});
 $('check').addEventListener('click',async()=>{const f=$('file').files[0];if(f){resetCandidate();if(f.size>MAX_BYTES){status('ファイルが大きすぎます。',true);return}try{preview(await f.text())}catch{status('ファイルを開けませんでした。',true)}}else preview($('paste').value)});
 $('approve').addEventListener('change',()=>{$('restore').disabled=!candidate||!$('approve').checked});
 $('restore').addEventListener('click',()=>{if(!candidate||!$('approve').checked)return;try{restoreStorage(localStorage,candidate);current();resetCandidate();$('file').value='';$('paste').value='';status('読み込み完了！ ゲームに戻ると移行したデータで遊べます。')}catch(e){status(e.message,true)}});
+// BEGIN CODE CORE
+const CODE_PUBLIC={"kty":"EC","crv":"P-256","x":"o45EKWFO8fx8YuHfIqr8HO8bzxYsn3J1CJvp-FkUAyA","y":"Oi_8lqk64K1FXQeWmOVNQPJ94t0yxyZLeyiA_bazJC8","ext":true};
+const CODE_ITEMS={"roof-pudding":"巨大プリン","roof-ufo":"ねこUFO","roof-meteor":"ぬいぐるみ隕石","kei-sport":"軽スポーツ","rally-hatch":"ラリー・ハッチ","snow-4wd":"雪国4WD","box-van":"箱型バン","gt-coupe":"高級GTクーペ","ev-super":"EVスーパーカー","ivory":"アイボリー","mint":"ミント","sakura":"桜","wine":"ワイン","matte":"マット黒","white-rally":"白ラリー","deep-dish":"深リム","black-spoke":"黒スポーク","black-trim":"ブラックモール","copper-trim":"銅モール","paw-decal":"肉球","sunrise-decal":"日の丸ライン","meteor-decal":"隕石ステッカー","mini-spoiler":"小型スポイラー","old-bumper":"クラシックバンパー","recovery":"再加速型","cruise":"巡航型","cross-gear":"クロスギア","wide-gear":"ワイドギア","cooling-brakes":"冷却ブレーキ","soft-brakes":"マイルドブレーキ","wet-tires":"ウェットタイヤ","endurance-tires":"耐摩耗タイヤ","low-roll":"低抵抗タイヤ","bear-radar":"クマ飛び出し警報","rear-radar":"後方接近センサー","meteor-nav":"隕石の落下予測ナビ","low-susp":"低重心サス","soft-susp":"しなやかサス","quick-susp":"切り返し型サス","goldmesh":"金メッシュ","obsidian":"黒曜","midnight":"深紺","pearl":"パール","gold":"シャンパン","grip":"安定型","power":"加速型","short-gear":"ショートギア","long-gear":"ロングギア","big-brakes":"大径ブレーキ","light-brakes":"軽量ブレーキ","sport-tires":"スポーツタイヤ","snow-tires":"スタッドレス","wind-stabilizer":"横風スタビライザー","fog-lamps":"フォグランプ","executive":"高級セダン","limousine":"リムジン"};
+const CODE_USED='nikuneko-race-migration-used-v1';
+const CODE_WALLET='nikuneko-garage-parts-v1', CODE_TOUR='nikuneko-tour-progress-v1';
+const CODE_PREFIX='NK1', encoder=new TextEncoder(),decoder=new TextDecoder();
+function from64url(s){
+ if(!/^[A-Za-z0-9_-]+$/.test(s))throw Error('引き継ぎコードの形式が正しくありません。');
+ const data=atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'='));
+ return Uint8Array.from(data,c=>c.charCodeAt(0));
+}
+function validateGrant(p,now=Date.now()){
+ if(!safeObject(p)||p.format!=='nikuneko-race-code'||p.version!==1||!(/^[a-f0-9-]{36}$/).test(p.id)||!Number.isSafeInteger(p.expires)||p.expires<now)
+  throw Error('無効または有効期限切れのコードです。');
+ const g=p.grant;
+ if(!safeObject(g)||!Number.isSafeInteger(g.coins)||g.coins<0||g.coins>99999||!Array.isArray(g.owned)||g.owned.length>Object.keys(CODE_ITEMS).length||!g.owned.every(x=>typeof x==='string'&&Object.hasOwn(CODE_ITEMS,x))||
+ !safeObject(g.clears)||!Object.entries(g.clears).every(([k,v])=>STAGES.includes(k)&&Number.isFinite(v)&&v>0&&v<=86400))throw Error('コードのデータが不正です。');
+ return {id:p.id,expires:p.expires,grant:{coins:g.coins,owned:[...new Set(g.owned)],clears:{...g.clears}}};
+}
+async function verifyGrant(input){
+ let code=input.trim();
+ if(code.startsWith('https://nikuneko.com/')){const u=new URL(code);if(u.origin!=='https://nikuneko.com'||!u.pathname.startsWith('/games/nikuneko-race/save-transfer'))throw Error('引き継ぎURLが不正です。');code=new URLSearchParams(u.hash.slice(1)).get('code')||''}
+ if(code.length>18000)throw Error('コードが長すぎます。');
+ const [prefix,payload,sig,...rest]=code.split('.');
+ if(prefix!==CODE_PREFIX||!payload||!sig||rest.length)throw Error('引き継ぎコードの形式が正しくありません。');
+ const key=await crypto.subtle.importKey('jwk',CODE_PUBLIC,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,from64url(sig),encoder.encode(payload)))throw Error('運営発行の正しいコードではありません。');
+ let parsed;try{parsed=JSON.parse(decoder.decode(from64url(payload)))}catch{throw Error('コードを読み取れません。')}
+ return validateGrant(parsed);
+}
+function planGrant(storage,token){
+ const used=parseObject(storage.getItem(CODE_USED));if(Object.hasOwn(used,token.id))throw Error('このコードは既に使用済みです。');
+ const w=parseObject(storage.getItem(CODE_WALLET)),t=parseObject(storage.getItem(CODE_TOUR)),g=token.grant;
+ const oldCoins=Number.isSafeInteger(w.coins)?Math.max(0,Math.min(99999,w.coins)):0;
+ const originalItems=Array.isArray(w.owned)?w.owned.filter(x=>typeof x==='string'&&Object.hasOwn(CODE_ITEMS,x)):[];
+ const wallet={coins:Math.max(oldCoins,g.coins),owned:[...new Set([...originalItems,...g.owned])],first:w.first===true};
+ const progress={...t};for(const [k,v] of Object.entries(g.clears)){progress[k]=Number.isFinite(t[k])&&t[k]>0?Math.min(t[k],v):v;}
+ return {wallet,progress,used:{...used,[token.id]:Date.now()},newCoins:wallet.coins-oldCoins,newItems:wallet.owned.filter(x=>!originalItems.includes(x)),cleared:Object.keys(g.clears)};
+}
+function applyGrant(storage,token){
+ if(token.expires<Date.now())throw Error('有効期限切れのコードです。');
+ const plan=planGrant(storage,token);
+ const keys=[CODE_WALLET,CODE_TOUR,CODE_USED], before=Object.fromEntries(keys.map(k=>[k,storage.getItem(k)]));
+ try{storage.setItem(CODE_WALLET,JSON.stringify(plan.wallet));storage.setItem(CODE_TOUR,JSON.stringify(plan.progress));storage.setItem(CODE_USED,JSON.stringify(plan.used))}
+ catch(e){for(const k of keys)try{if(before[k]===null)storage.removeItem(k);else storage.setItem(k,before[k])}catch{}throw Error('保存できませんでした。バックアップを確認してください。')}
+ return plan;
+}
+// END CODE CORE
+let pendingCode=null,codeRequest=0;
+function resetCode(){++codeRequest;pendingCode=null;$('codeApprove').checked=false;$('codeApproveLabel').hidden=true;$('codeSummary').hidden=true;$('applyCode').disabled=true}
+async function previewCode(){
+ resetCode();const request=codeRequest;
+ try{const token=await verifyGrant($('migrationCode').value);if(request!==codeRequest)return;const p=planGrant(localStorage,token);pendingCode=token;
+  $('codeSummary').textContent='反映後 '+p.wallet.coins+' C（+'+p.newCoins+' C） ／ 追加車・パーツ '+p.newItems.length+' 件'+(p.newItems.length?'：'+p.newItems.map(id=>CODE_ITEMS[id]).join('、'):'')+' ／ クリア記録 '+p.cleared.length+' 件';
+  $('codeSummary').hidden=false;$('codeApproveLabel').hidden=false;status('内容を確認して適用してください。');
+ }catch(e){if(request===codeRequest)status(e.message,true)}
+}
+$('migrationCode').addEventListener('input',resetCode);
+$('verifyCode').addEventListener('click',previewCode);
+$('codeApprove').addEventListener('change',()=>{$('applyCode').disabled=!pendingCode||!$('codeApprove').checked});
+$('applyCode').addEventListener('click',()=>{if(!pendingCode||!$('codeApprove').checked)return;try{applyGrant(localStorage,pendingCode);current();resetCode();$('migrationCode').value='';status('引き継ぎ内容を反映しました。ゲームに戻ってください。')}catch(e){status(e.message,true)}});
+const requestedCode=new URLSearchParams(location.hash.slice(1)).get('code');
+if(requestedCode){$('migrationCode').value=requestedCode;history.replaceState(null,'',location.pathname+location.search);previewCode()}
+
 try{current()}catch(e){status('このブラウザでは保存データにアクセスできません。',true);$('download').disabled=true;$('showCopy').disabled=true}
 </script></body></html>
