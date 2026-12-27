@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none';">
+<title>セーブデータ管理｜にくねこ爆走列島</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important} :root{color-scheme:dark;font:16px/1.6 system-ui,sans-serif;background:#101317;color:#f7f4ea}
+body{margin:0} main{max-width:640px;margin:auto;padding:24px 16px 40px} h1{font-size:26px;margin:8px 0} h2{font-size:20px;margin:0 0 8px} p{margin:8px 0} .muted{color:#bcc2cb;font-size:14px} section{border:1px solid #3a414d;border-radius:16px;background:#191e25;padding:18px;margin:16px 0} button,a.back{display:inline-block;font:inherit;cursor:pointer;border:1px solid #515a69;border-radius:9px;background:#262e39;color:#f7f4ea;padding:10px 14px;min-height:44px;text-decoration:none;margin:8px 6px 0 0} .primary{background:#ffc570;color:#221607;border-color:#ffc570;font-weight:700} button:disabled{opacity:.45;cursor:not-allowed} button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #86ddd2;outline-offset:2px}
+input,textarea{font:inherit;max-width:100%;width:100%;padding:8px;margin-top:10px} textarea{min-height:100px;background:#101317;color:#f7f4ea;border:1px solid #515a69;border-radius:8px;font-size:13px} #status{min-height:48px;color:#86ddd2} #status[data-error=true]{color:#ffb2a3} .amount{font-weight:700;color:#ffc570}
+</style></head><body><main>
+<a class="back" href="./">ゲームに戻る</a>
+<h1>セーブデータ管理</h1><p class="muted">にくねこ爆走列島</p>
+<section><h2>現在のデータ</h2><p id="current" class="amount">確認中…</p><p class="muted">所持金・車・装備・クリア記録・設定をまとめて保存します。データは端末内だけで処理されます。</p><button class="primary" id="download">バックアップを保存</button><button id="showCopy">テキストで書き出す</button><textarea id="copyText" readonly hidden aria-label="セーブデータのテキスト"></textarea><p id="copyHint" hidden class="muted">長押ししてすべて選択し、コピーしてください。</p></section>
+<section><h2>バックアップを読み込む</h2><p class="muted">旧版で保存したJSONを選択、または書き出したテキストを貼り付けてください。現在のデータがある場合は、先にバックアップを取ってください。</p><label for="file">JSONファイル</label><input type="file" id="file" accept=".json,application/json"><label for="paste">テキストで読み込む</label><textarea id="paste" placeholder="バックアップのテキストを貼り付け" spellcheck="false" autocomplete="off"></textarea><button id="check">内容を確認</button><p id="preview" hidden class="amount"></p><label id="approveLabel" hidden><input id="approve" type="checkbox" style="width:auto;margin:0 8px 0 0">現在のデータを置き換えることを確認しました</label><br><button class="primary" id="restore" disabled>読み込む</button></section>
+<p id="status" role="status" aria-live="polite"></p>
+</main>
+<script>
+'use strict';
+// BEGIN BACKUP CORE
+const FORMAT='nikuneko-race-save', VERSION=1;
+const JSON_KEYS=['nikuneko-car-prototype-v1','nikuneko-best-runs-v1','nikuneko-garage-setup-v1','nikuneko-garage-parts-v1','nikuneko-garage-vehicle-loadouts-v69','nikuneko-tour-progress-v1','nikuneko-tour-scores-v1'];
+const FLAG_KEYS=['nikuneko-garage-tutorial-v1','nikuneko-race-music-v1','nikuneko-race-sound-v1'];
+const KEYS=[...JSON_KEYS,...FLAG_KEYS], MAX_BYTES=5*1024*1024;
+const STAGES=['hokkaido','tohoku','north-kanto','metro-tour','tokai','kansai','sanyo','kyushu'];
+function readStorage(storage){return Object.fromEntries(KEYS.map(k=>[k,storage.getItem(k)]))}
+function safeObject(v){return v!==null&&typeof v==='object'&&!Array.isArray(v)}
+function hasUnsafeKeys(v,depth=0){if(depth>30)return true;if(!v||typeof v!=='object')return false;return Object.keys(v).some(k=>['__proto__','constructor','prototype'].includes(k)||hasUnsafeKeys(v[k],depth+1))}
+function validate(text){
+ if(typeof text!=='string'||new TextEncoder().encode(text).length>MAX_BYTES)throw Error('ファイルが大きすぎます。');
+ let root;try{root=JSON.parse(text)}catch{throw Error('JSON形式が正しくありません。')}
+ if(!safeObject(root)||root.format!==FORMAT||root.version!==VERSION||!safeObject(root.data))throw Error('にくねこ爆走列島のバックアップではありません。');
+ const keys=Object.keys(root.data);
+ if(keys.length!==KEYS.length||!KEYS.every(k=>Object.hasOwn(root.data,k)))throw Error('セーブデータの項目が不正です。');
+ const data={};
+ for(const k of KEYS){
+  const v=root.data[k];if(v===null){data[k]=null;continue}
+  if(typeof v!=='string')throw Error('セーブデータの形式が不正です。');
+  if(FLAG_KEYS.includes(k)){if(!['0','1'].includes(v))throw Error('設定値が不正です。')}
+  else {let parsed;try{parsed=JSON.parse(v)}catch{throw Error('セーブデータが壊れています。')}if(!safeObject(parsed)||hasUnsafeKeys(parsed))throw Error('セーブデータが不正です。')}
+  data[k]=v;
+ }
+ if(!JSON_KEYS.some(k=>data[k]!==null))throw Error('移行できるゲームデータが含まれていません。');
+ const wallet=parseObject(data['nikuneko-garage-parts-v1']);
+ if(Object.hasOwn(wallet,'coins')&&(!Number.isSafeInteger(wallet.coins)||wallet.coins<0||wallet.coins>99999))throw Error('所持金の形式が不正です。');
+ if(Object.hasOwn(wallet,'owned')&&(!Array.isArray(wallet.owned)||wallet.owned.some(v=>typeof v!=='string')))throw Error('購入記録の形式が不正です。');
+ return data;
+}
+function parseObject(raw){try{const v=JSON.parse(raw);return safeObject(v)?v:{}}catch{return {}}}
+function summary(data){const w=parseObject(data['nikuneko-garage-parts-v1']),p=parseObject(data['nikuneko-tour-progress-v1']),s=parseObject(data['nikuneko-tour-scores-v1']);return {coins:Number.isSafeInteger(w.coins)?w.coins:0,owned:Array.isArray(w.owned)?w.owned.length:0,cleared:STAGES.filter(k=>Number.isFinite(p[k])&&p[k]>0||safeObject(s[k])).length}}
+function makeBackup(data){return JSON.stringify({format:FORMAT,version:VERSION,exportedAt:new Date().toISOString(),data})}
+function restoreStorage(storage,data){
+ const previous=readStorage(storage);
+ try{for(const k of KEYS){if(data[k]===null)storage.removeItem(k);else storage.setItem(k,data[k])}}
+ catch(e){
+  // Attempt to restore the complete known-key snapshot before reporting failure.
+  let failed=false;for(const k of KEYS)try{storage.removeItem(k)}catch{failed=true}
+  for(const k of KEYS)if(previous[k]!==null)try{storage.setItem(k,previous[k])}catch{failed=true}
+  throw Error(failed?'保存に失敗しました。元のバックアップから復元してください。':'保存できなかったため、変更前のデータに戻しました。');
+ }
+}
+// END BACKUP CORE
+const $=id=>document.getElementById(id);
+let candidate=null;
+function status(msg,error=false){$('status').textContent=msg;$('status').dataset.error=String(error)}
+function describe(data){const s=summary(data);return s.coins+' C ／ 購入 '+s.owned+'件 ／ 日本縦断 '+s.cleared+' / 8'}
+function current(){let data=readStorage(localStorage);$('current').textContent=describe(data);return data}
+function resetCandidate(){candidate=null;$('preview').hidden=true;$('approveLabel').hidden=true;$('approve').checked=false;$('restore').disabled=true}
+function preview(text){resetCandidate();try{candidate=validate(text);$('preview').textContent='読み込むデータ：'+describe(candidate);$('preview').hidden=false;$('approveLabel').hidden=false;status('内容を確認してから読み込んでください。')}catch(e){status(e.message,true)}}
+function backup(){const raw=makeBackup(current());validate(raw);return raw}
+$('download').addEventListener('click',()=>{try{const raw=backup(),url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='nikuneko-race-save-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status('バックアップを保存しました。公式版でこのファイルを読み込めます。')}catch(e){status(e.message,true)}});
+$('showCopy').addEventListener('click',()=>{try{$('copyText').value=backup();$('copyText').hidden=false;$('copyHint').hidden=false;$('copyText').select();status('テキストをコピーしてください。')}catch(e){status(e.message,true)}});
+$('file').addEventListener('change',async()=>{resetCandidate();const f=$('file').files[0];if(!f)return;if(f.size>MAX_BYTES){status('ファイルが大きすぎます。',true);return}try{$('paste').value='';preview(await f.text())}catch(e){status('ファイルを開けませんでした。',true)}});
+$('paste').addEventListener('input',()=>{resetCandidate();$('file').value=''});
+$('check').addEventListener('click',async()=>{const f=$('file').files[0];if(f){resetCandidate();if(f.size>MAX_BYTES){status('ファイルが大きすぎます。',true);return}try{preview(await f.text())}catch{status('ファイルを開けませんでした。',true)}}else preview($('paste').value)});
+$('approve').addEventListener('change',()=>{$('restore').disabled=!candidate||!$('approve').checked});
+$('restore').addEventListener('click',()=>{if(!candidate||!$('approve').checked)return;try{restoreStorage(localStorage,candidate);current();resetCandidate();$('file').value='';$('paste').value='';status('読み込み完了！ ゲームに戻ると移行したデータで遊べます。')}catch(e){status(e.message,true)}});
+try{current()}catch(e){status('このブラウザでは保存データにアクセスできません。',true);$('download').disabled=true;$('showCopy').disabled=true}
+</script></body></html>
