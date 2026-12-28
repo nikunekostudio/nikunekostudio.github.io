@@ -178,13 +178,13 @@
     <a class="short-link" href="https://www.youtube.com/shorts/b3efuNLiIJo" data-home-en="Watch on YouTube ↗">YouTubeで見る ↗</a>
   </div>
 </section>
-<article class="feature" aria-labelledby="diary-feature-title">
-  <a href="blog/sumomo-diary-07/"><img class="cover" src="blog/sumomo-diary-07/images/sumomo-diary-07-motion.jpg" width="1536" height="1024" alt="年末のお掃除をするおにくと、すももちゃんとねこ" fetchpriority="high"></a>
+<article class="feature manga-feature" aria-labelledby="manga-feature-title">
+  <a href="https://manga.line.me/indies/product/detail?id=22385" target="_blank" rel="noopener noreferrer"><img class="cover" src="assets/sumomo-line-manga-color.webp" width="800" height="800" alt="すももちゃんのカラー1コマ漫画「AIの無駄遣い」" fetchpriority="high"></a>
   <div class="feature-inner">
-    <p class="tag" data-home-en="Sumomo’s Diary · Latest episode">すももちゃん日記 · 最新話</p>
-    <h2 id="diary-feature-title" data-home-en="Episode 7: New Housemates">第7話 新しい同居人</h2>
-    <p class="desc" data-home-en="Oniku and Neko have moved in with me. They helped me clean today, too!">おにくとねこがうちに住むことになったよ。今日はお掃除も手伝ってもらっちゃった。</p>
-    <div class="actions"><a class="play" href="blog/sumomo-diary-07/" data-home-en="Read the diary">日記を読む</a><a class="list" href="blog/" data-home-en="More diary entries">日記一覧</a></div>
+    <p class="tag" data-home-en="One-panel manga">1コマ漫画</p>
+    <h2 id="manga-feature-title" data-home-en="Sumomo’s Everyday Life">すももちゃんの日常</h2>
+    <p class="desc" data-home-en="Follow cat-eared VTuber Sumomo, her tabby friend and Oniku on their everyday adventures.">猫耳VTuberのすももちゃんと、茶トラのねこ、おにくのゆるい毎日。</p>
+    <div class="actions"><a class="play" href="https://manga.line.me/indies/product/detail?id=22385" target="_blank" rel="noopener noreferrer" data-home-en="Read on LINE Manga (Japanese) ↗">LINEマンガで読む ↗</a></div>
   </div>
   <a class="race-link" href="games/sumomo-cleaning/">
     <img src="games/sumomo-cleaning/cover.webp" width="764" height="508" alt="" loading="lazy" decoding="async">
@@ -204,15 +204,15 @@
   <div><p class="tag" data-home-en="Gallery update · December 22">ギャラリー更新 · 12月22日</p><h2 data-home-en="Two new illustrations">新着イラスト2点</h2><p data-home-en="Hatsune Miku and Utaha">初音ミクと詩羽</p></div>
   <span class="arrow" aria-hidden="true">→</span>
 </a>
-<a class="diary manga" href="https://manga.line.me/indies/product/detail?id=22385" target="_blank" rel="noopener noreferrer">
-  <img src="assets/sumomo-line-manga.webp" width="360" height="522" alt="" loading="lazy" decoding="async">
+<article class="diary diary-preview" aria-labelledby="diary-preview-title">
+  <a href="blog/sumomo-diary-07/"><img id="diary-preview-image" src="blog/sumomo-diary-07/images/sumomo-diary-07-motion.jpg" width="1536" height="1024" alt="年末のお掃除をするおにくと、すももちゃんとねこ" loading="lazy" decoding="async"></a>
   <div>
-    <p class="tag" data-home-en="One-panel manga">1コマ漫画</p>
-    <h2 data-home-en="Sumomo’s Everyday Life">すももちゃんの日常</h2>
-    <p data-home-en="Follow cat-eared VTuber Sumomo, her tabby friend and Oniku on their everyday adventures.">猫耳VTuberのすももちゃんと、茶トラのねこ、おにくのゆるい毎日。</p>
+    <p class="tag" data-home-en="Sumomo’s Diary · Latest episode">すももちゃん日記 · 最新話</p>
+    <h2 id="diary-preview-title"><a href="blog/sumomo-diary-07/" data-home-en="Episode 7: New Housemates">第7話 新しい同居人</a></h2>
+    <p data-home-en="Oniku and Neko have moved in with me. They helped me clean today, too!">おにくとねこがうちに住むことになったよ。今日はお掃除も手伝ってもらっちゃった。</p>
+    <div class="actions"><a class="list" href="blog/sumomo-diary-07/" data-home-en="Read the diary">日記を読む</a><a class="list" href="blog/" data-home-en="More diary entries">日記一覧</a></div>
   </div>
-  <span class="read-manga" data-home-en="Read on LINE Manga (Japanese) ↗">LINEマンガで読む ↗</span>
-</a>
+</article>
     </div>
     <div class="content">
     <div class="welcome">
@@ -257,7 +257,8 @@
     if (document.documentElement.lang === 'en') {
       document.querySelectorAll('[data-home-en]').forEach(el => { el.textContent = el.dataset.homeEn; });
       document.querySelector('.main-nav').setAttribute('aria-label', 'Main menu');
-      document.querySelector('.cover').alt = 'Oniku cleaning with Sumomo and Neko at the end of the year';
+      document.querySelector('.cover').alt = 'Sumomo’s one-panel color manga: Wasting AI';
+      document.querySelector('#diary-preview-image').alt = 'Oniku cleaning with Sumomo and Neko at the end of the year';
     }
 
     (() => {
