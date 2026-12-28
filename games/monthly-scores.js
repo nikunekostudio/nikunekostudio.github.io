@@ -47,6 +47,7 @@ function enableShareWhenReady() {
   if (previousResults.size !== Object.keys(games).length) return;
   const button = document.querySelector('#share-previous-ranking');
   const status = document.querySelector('#monthly-share-status');
+  if (!button || !status || !button.disabled) return;
   const month = previousResults.values().next().value.month;
   button.disabled = false;
   status.textContent = `${month.replace('-', '年')}月の${Object.keys(games).length}ゲーム分を、投稿文にまとめます。`;
@@ -61,13 +62,14 @@ function enableShareWhenReady() {
       });
     }
     lines.push('', '#にくねこスタジオ');
-    const url = 'https://nikunekostudio.github.io/games/';
+    const url = 'https://nikuneko.com/games/';
     window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(lines.join('\n'))}&url=${encodeURIComponent(url)}`, '_blank', 'noopener,noreferrer');
   }, {once: true});
 }
 
 if (/^https:\/\/[^/]+$/.test(base || '')) {
-  document.querySelectorAll('[data-monthly-game]').forEach(async section => {
+  const sections = [...document.querySelectorAll('[data-monthly-game]')];
+  sections.forEach(async section => {
     const game = section.dataset.monthlyGame;
     const currentStatus = section.querySelector('[data-monthly-status]');
     const previousStatus = section.querySelector('[data-previous-status]');
@@ -90,7 +92,21 @@ if (/^https:\/\/[^/]+$/.test(base || '')) {
     } catch {
       currentStatus.textContent = 'ランキングを読み込めませんでした。';
       previousStatus.textContent = '先月分を読み込めませんでした。';
-      document.querySelector('#monthly-share-status').textContent = '結果を読み込めないため、共有文を作成できませんでした。';
+      const shareStatus = document.querySelector('#monthly-share-status');
+      if (shareStatus) shareStatus.textContent = '結果を読み込めないため、共有文を作成できませんでした。';
     }
   });
+  // When some ranked games are in the archive, load their previous standings for the aggregate share.
+  if (document.querySelector('#share-previous-ranking')) {
+    const visibleGames = new Set(sections.map(section => section.dataset.monthlyGame));
+    Object.keys(games).filter(game => !visibleGames.has(game)).forEach(async game => {
+      try {
+        previousResults.set(game, await loadRanking(game, 'previous'));
+        enableShareWhenReady();
+      } catch {
+        const shareStatus = document.querySelector('#monthly-share-status');
+        if (shareStatus) shareStatus.textContent = '結果を読み込めないため、共有文を作成できませんでした。';
+      }
+    });
+  }
 }
